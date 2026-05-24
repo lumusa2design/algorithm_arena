@@ -5,6 +5,7 @@ from sorting.bubble_sort import bubble_sort
 from sorting.comb_sort import comb_sort
 from sorting.quick_sort import quick_sort
 from sorting.insertion_sort import insertion_sort
+from sorting.gnome_sort import gnome_sort
 from sorting.selection_sort import selection_sort
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -14,6 +15,7 @@ ALGO_MAP = {
     "Comb Sort": comb_sort,
     "Quick Sort": quick_sort,
     "Selection Sort": selection_sort,
+    "Gnome Sort": gnome_sort,
     "Insertion Sort": insertion_sort
 }
 
