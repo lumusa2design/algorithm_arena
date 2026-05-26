@@ -5,6 +5,7 @@ from sorting.bubble_sort import bubble_sort
 from sorting.comb_sort import comb_sort
 from sorting.quick_sort import quick_sort
 from sorting.insertion_sort import insertion_sort
+from sorting.odd_even_sort import odd_even_sort
 from sorting.cocktail_sort import cocktail_sort
 from sorting.gnome_sort import gnome_sort
 from sorting.selection_sort import selection_sort
@@ -18,6 +19,7 @@ ALGO_MAP = {
     "Selection Sort": selection_sort,
     "Gnome Sort": gnome_sort,
     "Cocktail Shaker Sort": cocktail_sort,
+    "Odd Even Sort": odd_even_sort,
     "Insertion Sort": insertion_sort
 }
 
