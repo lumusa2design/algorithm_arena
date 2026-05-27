@@ -2,13 +2,13 @@ import pygame
 from ui import Button
 from sorting.bubble_sort import bubble_sort
 from sorting.comb_sort import comb_sort
-from modes.sorting_visualizer import run_sorting_visualization
+from modes.sorting_visualizer import run_sorting_visualization, ALGO_MAP
 
 def run_sorting_mode(screen):
     clock = pygame.time.Clock()
     font = pygame.font.SysFont("consolas", 20)
 
-    ALGORITHMS = ["Bubble Sort", "Comb Sort", "Quick Sort", "Insertion Sort", "Selection Sort", "Gnome Sort", "Cocktail Shaker Sort", "Odd Even Sort"]
+    ALGORITHMS = list(ALGO_MAP)
     selected_left = 0
     selected_right = 1
     mode = "SINGLE"

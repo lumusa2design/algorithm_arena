@@ -1,5 +1,5 @@
-import pygame
 import random
+import pygame
 
 from sorting.bubble_sort import bubble_sort
 from sorting.comb_sort import comb_sort
@@ -9,6 +9,8 @@ from sorting.odd_even_sort import odd_even_sort
 from sorting.cocktail_sort import cocktail_sort
 from sorting.gnome_sort import gnome_sort
 from sorting.selection_sort import selection_sort
+from sorting.shell_sort import shell_sort
+from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
 
@@ -16,103 +18,77 @@ ALGO_MAP = {
     "Bubble Sort": bubble_sort,
     "Comb Sort": comb_sort,
     "Quick Sort": quick_sort,
+    "Insertion Sort": insertion_sort,
     "Selection Sort": selection_sort,
     "Gnome Sort": gnome_sort,
-    "Cocktail Shaker Sort": cocktail_sort,
+    "Cocktail Sort": cocktail_sort,
     "Odd Even Sort": odd_even_sort,
-    "Insertion Sort": insertion_sort
+    "Shell Sort": shell_sort,
 }
+
 
 def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
     clock = pygame.time.Clock()
     font = pygame.font.SysFont("consolas", 20)
     small = pygame.font.SysFont("consolas", 16)
-
+    names = [left_algo] + ([right_algo] if mode == "COMPARE" else [])
     base = [random.randint(10, 100) for _ in range(40)]
-    arr1 = base.copy()
-    gen1 = ALGO_MAP[left_algo](arr1)
-    state1 = {"highlight": None}
-
-    if mode == "COMPARE":
-        arr2 = base.copy()
-        gen2 = ALGO_MAP[right_algo](arr2)
-        state2 = {"highlight": None}
-
-    btn_prev = Button((200, 540, 160, 40), "<- Paso")
-    btn_next = Button((440, 540, 160, 40), "Paso ->")
+    playback = SortingPlayback(base, *(ALGO_MAP[name] for name in names))
+    btn_prev = Button((150, 540, 145, 40), "<- Paso")
+    btn_play = Button((325, 540, 150, 40), "Reproducir")
+    btn_next = Button((505, 540, 145, 40), "Paso ->")
     btn_back = Button((20, 20, 120, 40), "Volver")
+    playing = False
+    last_tick = 0
 
-    history = []
-    step = -1
-    explanation = "Pulsa Paso -> para avanzar"
-
-    running = True
-    while running:
+    while True:
         clock.tick(60)
         mouse = pygame.mouse.get_pos()
-        screen.fill((20, 20, 20))
-
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
-                exit()
-
+                raise SystemExit
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if btn_back.clicked(event.pos):
                     return
-
+                if btn_prev.clicked(event.pos):
+                    playing = False
+                    playback.previous()
                 if btn_next.clicked(event.pos):
-                    try:
-                        a1 = next(gen1)
-                        state1["highlight"] = {
-                            "indices": (a1[1], a1[2]),
-                            "color": (255, 90, 90) if a1[0] == "compare" else (90, 255, 140)
-                        }
+                    playing = False
+                    playback.next()
+                if btn_play.clicked(event.pos):
+                    playing = not playing
+        now = pygame.time.get_ticks()
+        if playing and now - last_tick >= 100:
+            playback.next()
+            last_tick = now
+            if all(playback.current[2]) and playback.index == len(playback.history) - 1:
+                playing = False
 
-                        if mode == "COMPARE":
-                            a2 = next(gen2)
-                            state2["highlight"] = {
-                                "indices": (a2[1], a2[2]),
-                                "color": (255, 90, 90) if a2[0] == "compare" else (90, 255, 140)
-                            }
+        arrays, events, finished = playback.current
+        screen.fill((20, 20, 20))
+        for i, name in enumerate(names):
+            offset = i * 400
+            draw_panel(screen, offset, name, font)
+            action = events[i]
+            highlight = None if action is None else {
+                "indices": (action[1], action[2]),
+                "color": (255, 90, 90) if action[0] == "compare" else (90, 255, 140),
+            }
+            draw_bars(screen, arrays[i], offset, 400, highlight)
 
-                        history.append((
-                            arr1.copy(),
-                            arr2.copy() if mode == "COMPARE" else None,
-                            state1.copy(),
-                            state2.copy() if mode == "COMPARE" else None
-                        ))
-                        step += 1
-
-                    except StopIteration:
-                        explanation = "Algoritmo terminado"
-
-                if btn_prev.clicked(event.pos) and step > 0:
-                    step -= 1
-                    h = history[step]
-                    arr1[:] = h[0]
-                    state1 = h[2]
-                    if mode == "COMPARE":
-                        arr2[:] = h[1]
-                        state2 = h[3]
-
-        draw_panel(screen, 0, left_algo, font)
-        draw_bars(screen, arr1, 0, 400, state1["highlight"])
-
-        if mode == "COMPARE":
-            draw_panel(screen, 400, right_algo, font)
-            draw_bars(screen, arr2, 400, 400, state2["highlight"])
-
-        pygame.draw.rect(screen, (25, 25, 25), (0, 380, 800, 120))
-        pygame.draw.line(screen, (80, 80, 80), (0, 380), (800, 380), 2)
-
-        screen.blit(small.render(explanation, True, (220, 220, 220)), (20, 390))
-
+        pygame.draw.rect(screen, (25, 25, 25), (0, 380, 800, 140))
+        for i, name in enumerate(names):
+            action = events[i]
+            description = "Terminado" if finished[i] else (
+                "Compara posiciones %s y %s" % (action[1], action[2]) if action and action[0] == "compare" else
+                "Intercambia posiciones %s y %s" % (action[1], action[2]) if action else "Preparado"
+            )
+            screen.blit(small.render(name + ": " + description, True, (220, 220, 220)), (20, 390 + 24 * i))
+        screen.blit(small.render("Paso %d | Rojo: comparar  Verde: intercambiar" % playback.index, True, (190, 190, 190)), (20, 460))
         pygame.draw.rect(screen, (30, 30, 30), (0, 520, 800, 80))
-        pygame.draw.line(screen, (90, 90, 90), (0, 520), (800, 520), 2)
-
-        btn_prev.draw(screen, font, mouse)
-        btn_next.draw(screen, font, mouse)
-        btn_back.draw(screen, font, mouse)
-
+        btn_play.text = "Pausar" if playing else "Reproducir"
+        for button in (btn_prev, btn_play, btn_next, btn_back):
+            button.draw(screen, font, mouse)
         pygame.display.flip()

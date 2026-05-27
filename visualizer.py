@@ -28,7 +28,7 @@ def draw_bars(screen, arr, x_offset, width, highlight=None):
             color,
             (
                 x_offset + i * bar_width,
-                HEIGHT - height - 120,
+                370 - height,
                 bar_width - 2,
                 height
             )
