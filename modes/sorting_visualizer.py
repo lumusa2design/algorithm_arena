@@ -11,6 +11,7 @@ from sorting.gnome_sort import gnome_sort
 from sorting.selection_sort import selection_sort
 from sorting.shell_sort import shell_sort
 from sorting.pancake_sort import pancake_sort
+from sorting.heap_sort import heap_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -26,6 +27,7 @@ ALGO_MAP = {
     "Odd Even Sort": odd_even_sort,
     "Shell Sort": shell_sort,
     "Pancake Sort": pancake_sort,
+    "Heap Sort": heap_sort,
 }
 
 
