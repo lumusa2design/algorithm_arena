@@ -12,6 +12,7 @@ from sorting.selection_sort import selection_sort
 from sorting.shell_sort import shell_sort
 from sorting.pancake_sort import pancake_sort
 from sorting.heap_sort import heap_sort
+from sorting.counting_sort import counting_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -28,6 +29,7 @@ ALGO_MAP = {
     "Shell Sort": shell_sort,
     "Pancake Sort": pancake_sort,
     "Heap Sort": heap_sort,
+    "Counting Sort": counting_sort,
 }
 
 
@@ -78,7 +80,8 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
             action = events[i]
             highlight = None if action is None else {
                 "indices": (action[1], action[2]),
-                "color": (255, 90, 90) if action[0] == "compare" else (90, 255, 140),
+                "color": {"compare": (255, 90, 90), "swap": (90, 255, 140),
+                          "write": (90, 180, 255), "count": (240, 190, 80)}.get(action[0], (255, 255, 255)),
             }
             draw_bars(screen, arrays[i], offset, 400, highlight)
 
@@ -87,10 +90,12 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
             action = events[i]
             description = "Terminado" if finished[i] else (
                 "Compara posiciones %s y %s" % (action[1], action[2]) if action and action[0] == "compare" else
-                "Intercambia posiciones %s y %s" % (action[1], action[2]) if action else "Preparado"
+                "Intercambia posiciones %s y %s" % (action[1], action[2]) if action and action[0] == "swap" else
+                "Escribe en posicion %s" % action[1] if action and action[0] == "write" else
+                "Cuenta el valor en posicion %s" % action[1] if action and action[0] == "count" else "Preparado"
             )
             screen.blit(small.render(name + ": " + description, True, (220, 220, 220)), (20, 390 + 24 * i))
-        screen.blit(small.render("Paso %d | Rojo: comparar  Verde: intercambiar" % playback.index, True, (190, 190, 190)), (20, 460))
+        screen.blit(small.render("Paso %d | Rojo: compara  Verde: intercambia  Azul: escribe" % playback.index, True, (190, 190, 190)), (20, 460))
         pygame.draw.rect(screen, (30, 30, 30), (0, 520, 800, 80))
         btn_play.text = "Pausar" if playing else "Reproducir"
         for button in (btn_prev, btn_play, btn_next, btn_back):
