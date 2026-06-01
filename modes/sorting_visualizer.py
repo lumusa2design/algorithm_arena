@@ -14,6 +14,7 @@ from sorting.pancake_sort import pancake_sort
 from sorting.heap_sort import heap_sort
 from sorting.counting_sort import counting_sort
 from sorting.merge_sort import merge_sort
+from sorting.radix_sort import radix_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -32,6 +33,7 @@ ALGO_MAP = {
     "Heap Sort": heap_sort,
     "Counting Sort": counting_sort,
     "Merge Sort": merge_sort,
+    "Radix Sort": radix_sort,
 }
 
 
