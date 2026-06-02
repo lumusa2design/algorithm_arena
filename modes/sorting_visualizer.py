@@ -15,6 +15,7 @@ from sorting.heap_sort import heap_sort
 from sorting.counting_sort import counting_sort
 from sorting.merge_sort import merge_sort
 from sorting.radix_sort import radix_sort
+from sorting.bucket_sort import bucket_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -34,6 +35,7 @@ ALGO_MAP = {
     "Counting Sort": counting_sort,
     "Merge Sort": merge_sort,
     "Radix Sort": radix_sort,
+    "Bucket Sort": bucket_sort,
 }
 
 
@@ -85,7 +87,8 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
             highlight = None if action is None else {
                 "indices": (action[1], action[2]),
                 "color": {"compare": (255, 90, 90), "swap": (90, 255, 140),
-                          "write": (90, 180, 255), "count": (240, 190, 80)}.get(action[0], (255, 255, 255)),
+                          "write": (90, 180, 255), "count": (240, 190, 80),
+                          "bucket": (240, 190, 80)}.get(action[0], (255, 255, 255)),
             }
             draw_bars(screen, arrays[i], offset, 400, highlight)
 
@@ -96,7 +99,8 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
                 "Compara posiciones %s y %s" % (action[1], action[2]) if action and action[0] == "compare" else
                 "Intercambia posiciones %s y %s" % (action[1], action[2]) if action and action[0] == "swap" else
                 "Escribe en posicion %s" % action[1] if action and action[0] == "write" else
-                "Cuenta el valor en posicion %s" % action[1] if action and action[0] == "count" else "Preparado"
+                "Cuenta el valor en posicion %s" % action[1] if action and action[0] == "count" else
+                "Distribuye valor de posicion %s" % action[1] if action and action[0] == "bucket" else "Preparado"
             )
             screen.blit(small.render(name + ": " + description, True, (220, 220, 220)), (20, 390 + 24 * i))
         screen.blit(small.render("Paso %d | Rojo: compara  Verde: intercambia  Azul: escribe" % playback.index, True, (190, 190, 190)), (20, 460))
