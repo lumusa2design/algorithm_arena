@@ -17,6 +17,7 @@ from sorting.merge_sort import merge_sort
 from sorting.radix_sort import radix_sort
 from sorting.bucket_sort import bucket_sort
 from sorting.three_way_quick_sort import three_way_quick_sort
+from sorting.tim_sort import tim_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -38,6 +39,7 @@ ALGO_MAP = {
     "Radix Sort": radix_sort,
     "Bucket Sort": bucket_sort,
     "3-Way Quick Sort": three_way_quick_sort,
+    "Tim Sort (simple)": tim_sort,
 }
 
 
