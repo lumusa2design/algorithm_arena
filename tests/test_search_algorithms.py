@@ -1,7 +1,7 @@
 import importlib
 import unittest
 
-MODULES = ['linear_search']
+MODULES = ['binary_search', 'linear_search']
 
 
 class SearchAlgorithmsTest(unittest.TestCase):

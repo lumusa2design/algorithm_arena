@@ -2,9 +2,10 @@ import random
 import pygame
 
 from search.linear_search import linear_search
+from search.binary_search import binary_search
 from ui import Button
 
-ALGORITHMS = {'Busqueda lineal': linear_search}
+ALGORITHMS = {'Busqueda binaria': binary_search, 'Busqueda lineal': linear_search}
 
 
 def run_search_mode(screen):
