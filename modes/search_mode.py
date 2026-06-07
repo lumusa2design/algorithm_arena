@@ -2,6 +2,7 @@ import random
 import pygame
 
 from search.linear_search import linear_search
+from search.jump_search import jump_search
 from search.binary_search import binary_search
 from ui import Button
 
