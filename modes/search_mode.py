@@ -2,6 +2,7 @@ import random
 import pygame
 
 from search.linear_search import linear_search
+from search.interpolation_search import interpolation_search
 from search.exponential_search import exponential_search
 from search.jump_search import jump_search
 from search.binary_search import binary_search
