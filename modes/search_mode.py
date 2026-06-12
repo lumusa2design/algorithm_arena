@@ -10,7 +10,15 @@ from search.jump_search import jump_search
 from search.binary_search import binary_search
 from ui import Button
 
-ALGORITHMS = {'Busqueda binaria': binary_search, 'Busqueda lineal': linear_search}
+ALGORITHMS = {
+    'Busqueda lineal': linear_search,
+    'Busqueda binaria': binary_search,
+    'Busqueda por saltos': jump_search,
+    'Busqueda exponencial': exponential_search,
+    'Busqueda interpolada': interpolation_search,
+    'Busqueda ternaria': ternary_search,
+    'Busqueda Fibonacci': fibonacci_search,
+}
 
 
 def run_search_mode(screen):

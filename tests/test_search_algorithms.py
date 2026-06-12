@@ -1,10 +1,20 @@
 import importlib
+import ast
+from pathlib import Path
 import unittest
 
-MODULES = ['binary_search', 'linear_search']
+MODULES = ['linear_search', 'binary_search', 'jump_search', 'exponential_search',
+           'interpolation_search', 'ternary_search', 'fibonacci_search']
 
 
 class SearchAlgorithmsTest(unittest.TestCase):
+    def test_all_searches_are_registered_in_the_ui(self):
+        path = Path(__file__).resolve().parents[1] / 'modes' / 'search_mode.py'
+        tree = ast.parse(path.read_text(encoding='utf-8'))
+        registry = next(node.value for node in tree.body if isinstance(node, ast.Assign)
+                        and any(isinstance(target, ast.Name) and target.id == 'ALGORITHMS' for target in node.targets))
+        self.assertEqual({value.id for value in registry.values}, set(MODULES))
+
     def test_found_missing_and_empty(self):
         for name in MODULES:
             algorithm = getattr(importlib.import_module('search.' + name), name)
