@@ -25,6 +25,7 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
     active_edge = None
     shortest_path = []
     algo = ""
+    negative_cycle = False
 
     explanation = "Pulsa Paso -> para avanzar"
 
@@ -96,11 +97,22 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
                             u, v, w = data["edge"]
                             if v not in seen_order:
                                 seen_order.append(v)
-                            explanation = f"Dijkstra: relajando {u} → {v} (peso {w})"
+                            explanation = f"{algo}: relajando {u} → {v} (peso {w})"
                             active_edge = (u, v)
 
+                        if data["action"] == "negative_cycle":
+                            negative_cycle = True
+                            explanation = "Ciclo negativo alcanzable: no hay camino minimo definido"
+                        if data["action"] == "complete":
+                            explanation = f"{algo}: distancias calculadas"
+
                     except StopIteration:
-                        if algo == "Dijkstra" and prev and target is not None:
+                        if negative_cycle:
+                            explanation = "Ciclo negativo alcanzable: no hay camino minimo definido"
+                        elif algo in ("Dijkstra", "Bellman-Ford") and target is not None and dist.get(target, float("inf")) == float("inf"):
+                            shortest_path = []
+                            explanation = "Destino no alcanzable desde el nodo de inicio"
+                        elif algo in ("Dijkstra", "Bellman-Ford") and prev and target is not None:
                             shortest_path = []
                             cur = target
                             while cur is not None:
@@ -108,7 +120,7 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
                                 cur = prev.get(cur)
                             shortest_path.reverse()
                             explanation = (
-                                f"Dijkstra terminado. "
+                                f"{algo} terminado. "
                                 f"Camino mínimo {start} → {target}: "
                                 f"{' → '.join(map(str, shortest_path))}"
                             )
@@ -180,7 +192,7 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
             lbl = font.render(str(n), True, (0, 0, 0))
             screen.blit(lbl, lbl.get_rect(center=(x, y)))
 
-            if algo == "Dijkstra" and n in dist:
+            if algo in ("Dijkstra", "Bellman-Ford") and n in dist:
                 d = dist[n]
                 txt = "∞" if d == float("inf") else str(d)
                 screen.blit(

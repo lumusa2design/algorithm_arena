@@ -8,6 +8,7 @@ from ui import Button
 from graphs.bfs import bfs
 from graphs.dfs import dfs
 from graphs.dijkstra import dijkstra
+from graphs.bellman_ford import bellman_ford
 from modes.graph_visualizer import run_graph_visualization
 
 NODE_RADIUS = 20
@@ -49,7 +50,8 @@ def run_graph_editor(screen):
     algorithms = [
         ("BFS", bfs),
         ("DFS", dfs),
-        ("Dijkstra", dijkstra)
+        ("Dijkstra", dijkstra),
+        ("Bellman-Ford", bellman_ford)
     ]
     algo_index = 0
 
