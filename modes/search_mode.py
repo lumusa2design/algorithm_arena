@@ -2,6 +2,7 @@ import random
 import pygame
 
 from search.linear_search import linear_search
+from search.sentinel_search import sentinel_search
 from search.fibonacci_search import fibonacci_search
 from search.ternary_search import ternary_search
 from search.interpolation_search import interpolation_search
@@ -12,6 +13,7 @@ from ui import Button
 
 ALGORITHMS = {
     'Busqueda lineal': linear_search,
+    'Busqueda con centinela': sentinel_search,
     'Busqueda binaria': binary_search,
     'Busqueda por saltos': jump_search,
     'Busqueda exponencial': exponential_search,

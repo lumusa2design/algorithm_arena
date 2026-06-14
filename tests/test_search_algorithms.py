@@ -3,7 +3,7 @@ import ast
 from pathlib import Path
 import unittest
 
-MODULES = ['linear_search', 'binary_search', 'jump_search', 'exponential_search',
+MODULES = ['linear_search', 'sentinel_search', 'binary_search', 'jump_search', 'exponential_search',
            'interpolation_search', 'ternary_search', 'fibonacci_search']
 
 
