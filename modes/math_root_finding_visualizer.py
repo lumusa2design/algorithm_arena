@@ -5,19 +5,21 @@ MARGIN_X = 80
 
 def run_math_root_finding_visualizer(screen, algo, f, x_range):
     clock = pygame.time.Clock()
+    width, height = screen.get_size()
     font = pygame.font.SysFont("consolas", 18)
     small = pygame.font.SysFont("consolas", 14)
 
     gen = algo.run()
     state = None
     finished = False
+    result = None
 
     def map_x(x):
         a, b = x_range
-        return int(MARGIN_X + (x - a) / (b - a) * (WIDTH - 2 * MARGIN_X))
+        return int(MARGIN_X + (x - a) / (b - a) * (width - 2 * MARGIN_X))
 
     def map_y(y):
-        return int(HEIGHT // 2 - y * 40)
+        return int(height // 2 - y * 40)
 
     xs = [x_range[0] + i * (x_range[1] - x_range[0]) / 400 for i in range(401)]
     ys = [f(x) for x in xs]
@@ -29,26 +31,31 @@ def run_math_root_finding_visualizer(screen, algo, f, x_range):
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                return
+                pygame.quit()
+                raise SystemExit
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_SPACE and not finished:
                     try:
-                        state = next(gen)
-                        if "done" in state:
+                        step = next(gen)
+                        if "done" in step:
+                            result = step
                             finished = True
+                        else:
+                            state = step
                     except StopIteration:
                         finished = True
                 if event.key == pygame.K_r:
                     gen = algo.run()
                     state = None
                     finished = False
+                    result = None
                 if event.key == pygame.K_ESCAPE:
                     return
 
         pygame.draw.line(
             screen, (120, 120, 120),
-            (MARGIN_X, HEIGHT // 2),
-            (WIDTH - MARGIN_X, HEIGHT // 2), 1
+            (MARGIN_X, height // 2),
+            (width - MARGIN_X, height // 2), 1
         )
 
         points = [(map_x(x), map_y(y)) for x, y in zip(xs, ys)]
@@ -73,7 +80,10 @@ def run_math_root_finding_visualizer(screen, algo, f, x_range):
                 screen.blit(font.render(line, True, (220, 220, 220)), (20, y))
                 y += 22
 
+        if result:
+            message = ('Aproximacion: ' if result.get('converged', True) else 'Sin convergencia: ') + f"{result['root']:.6f}"
+            screen.blit(font.render(message, True, (230, 230, 230)), (20, height - 75))
         footer = "SPACE: paso | R: reiniciar | ESC: volver"
-        screen.blit(small.render(footer, True, (160, 160, 160)), (20, HEIGHT - 40))
+        screen.blit(small.render(footer, True, (160, 160, 160)), (20, height - 40))
 
         pygame.display.flip()
