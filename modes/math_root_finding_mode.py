@@ -2,6 +2,7 @@ import pygame
 from ui import Button
 from maths.root_finding.bisection import Bisection
 from maths.root_finding.regula_falsi import RegulaFalsi
+from maths.root_finding.newton_raphson import NewtonRaphson
 from modes.math_root_finding_visualizer import run_math_root_finding_visualizer
 
 
@@ -9,7 +10,8 @@ def run_math_root_finding_mode(screen):
     clock = pygame.time.Clock()
     font = pygame.font.SysFont('consolas', 20)
     buttons = [(Button((260, 210, 280, 45), 'Biseccion'), Bisection),
-               (Button((260, 275, 280, 45), 'Regla falsa'), RegulaFalsi)]
+               (Button((260, 275, 280, 45), 'Regla falsa'), RegulaFalsi),
+               (Button((260, 340, 280, 45), 'Newton-Raphson'), NewtonRaphson)]
     back = Button((20, 20, 120, 40), 'Volver')
     while True:
         clock.tick(60)

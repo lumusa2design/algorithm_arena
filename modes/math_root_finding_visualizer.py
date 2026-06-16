@@ -83,6 +83,13 @@ def run_math_root_finding_visualizer(screen, algo, f, x_range):
         if result:
             message = ('Aproximacion: ' if result.get('converged', True) else 'Sin convergencia: ') + f"{result['root']:.6f}"
             screen.blit(font.render(message, True, (230, 230, 230)), (20, height - 75))
+        if state and 'x' in state:
+            x, fx, next_x = state['x'], state['fx'], state['next_x']
+            pygame.draw.line(screen, (255, 170, 80), (map_x(x), map_y(fx)),
+                             (map_x(next_x), map_y(0)), 2)
+            pygame.draw.circle(screen, (80, 255, 120), (map_x(x), map_y(fx)), 5)
+            screen.blit(font.render(f"Iteracion {state['iter']}  x = {x:.5f}  f(x) = {fx:.5f}", True, (220, 220, 220)), (20, 20))
+            screen.blit(font.render(f"Siguiente estimacion: {next_x:.5f}", True, (220, 220, 220)), (20, 45))
         footer = "SPACE: paso | R: reiniciar | ESC: volver"
         screen.blit(small.render(footer, True, (160, 160, 160)), (20, height - 40))
 
