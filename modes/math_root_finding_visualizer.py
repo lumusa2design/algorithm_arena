@@ -88,6 +88,8 @@ def run_math_root_finding_visualizer(screen, algo, f, x_range):
             pygame.draw.line(screen, (255, 170, 80), (map_x(x), map_y(fx)),
                              (map_x(next_x), map_y(0)), 2)
             pygame.draw.circle(screen, (80, 255, 120), (map_x(x), map_y(fx)), 5)
+            if 'previous' in state:
+                pygame.draw.circle(screen, (240, 190, 80), (map_x(state['previous']), map_y(state['f_previous'])), 5)
             screen.blit(font.render(f"Iteracion {state['iter']}  x = {x:.5f}  f(x) = {fx:.5f}", True, (220, 220, 220)), (20, 20))
             screen.blit(font.render(f"Siguiente estimacion: {next_x:.5f}", True, (220, 220, 220)), (20, 45))
         footer = "SPACE: paso | R: reiniciar | ESC: volver"
