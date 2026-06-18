@@ -105,6 +105,11 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
                             explanation = "Ciclo negativo alcanzable: no hay camino minimo definido"
                         if data["action"] == "complete":
                             explanation = f"{algo}: distancias calculadas"
+                        if data["action"] == "path":
+                            shortest_path = data["path"]
+                            explanation = "Camino encontrado: " + " -> ".join(map(str, shortest_path))
+                        if data["action"] == "no_path":
+                            explanation = "No existe un camino entre los nodos"
 
                     except StopIteration:
                         if negative_cycle:
@@ -124,6 +129,9 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
                                 f"Camino mínimo {start} → {target}: "
                                 f"{' → '.join(map(str, shortest_path))}"
                             )
+                        elif algo == "Busqueda bidireccional":
+                            explanation = ("Camino encontrado: " + " -> ".join(map(str, shortest_path))
+                                           if shortest_path else "No existe un camino entre los nodos")
                         else:
                             explanation = f"{algo} terminado"
 

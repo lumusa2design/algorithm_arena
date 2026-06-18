@@ -9,6 +9,7 @@ from graphs.bfs import bfs
 from graphs.dfs import dfs
 from graphs.dijkstra import dijkstra
 from graphs.bellman_ford import bellman_ford
+from graphs.bidirectional_search import bidirectional_search
 from modes.graph_visualizer import run_graph_visualization
 
 NODE_RADIUS = 20
@@ -51,7 +52,8 @@ def run_graph_editor(screen):
         ("BFS", bfs),
         ("DFS", dfs),
         ("Dijkstra", dijkstra),
-        ("Bellman-Ford", bellman_ford)
+        ("Bellman-Ford", bellman_ford),
+        ("Bidireccional", bidirectional_search)
     ]
     algo_index = 0
 
@@ -170,14 +172,13 @@ def run_graph_editor(screen):
                     btn_algo.text = algorithms[algo_index][0]
 
                 if btn_run.clicked(event.pos) and start_node is not None:
-                    run_graph_visualization(
-                        screen,
-                        algorithms[algo_index][1],
-                        graph,
-                        positions,
-                        start_node,
-                        target_node
-                    )
+                    selected_algorithm = algorithms[algo_index][1]
+                    if selected_algorithm is bidirectional_search and target_node is None:
+                        explanation = "Selecciona destino con D"
+                    else:
+                        if selected_algorithm is bidirectional_search:
+                            selected_algorithm = lambda g, s: bidirectional_search(g, s, target_node)
+                        run_graph_visualization(screen, selected_algorithm, graph, positions, start_node, target_node)
 
                 if btn_save.clicked(event.pos):
                     save_graph_as()
