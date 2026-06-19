@@ -114,10 +114,10 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
                     except StopIteration:
                         if negative_cycle:
                             explanation = "Ciclo negativo alcanzable: no hay camino minimo definido"
-                        elif algo in ("Dijkstra", "Bellman-Ford") and target is not None and dist.get(target, float("inf")) == float("inf"):
+                        elif algo in ("Dijkstra", "Bellman-Ford", "A*") and target is not None and dist.get(target, float("inf")) == float("inf"):
                             shortest_path = []
                             explanation = "Destino no alcanzable desde el nodo de inicio"
-                        elif algo in ("Dijkstra", "Bellman-Ford") and prev and target is not None:
+                        elif algo in ("Dijkstra", "Bellman-Ford", "A*") and prev and target is not None:
                             shortest_path = []
                             cur = target
                             while cur is not None:
@@ -200,7 +200,7 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
             lbl = font.render(str(n), True, (0, 0, 0))
             screen.blit(lbl, lbl.get_rect(center=(x, y)))
 
-            if algo in ("Dijkstra", "Bellman-Ford") and n in dist:
+            if algo in ("Dijkstra", "Bellman-Ford", "A*") and n in dist:
                 d = dist[n]
                 txt = "∞" if d == float("inf") else str(d)
                 screen.blit(
