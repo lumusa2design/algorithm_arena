@@ -5,6 +5,7 @@ from modes.sorting_mode import run_sorting_mode
 from modes.graph_mode import run_graph_mode
 from modes.math_root_finding_mode import run_math_root_finding_mode
 from modes.search_mode import run_search_mode
+from modes.text_mode import run_text_mode
 
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
@@ -19,13 +20,14 @@ state = STATE_MAIN
 # ---- Layout ----
 BTN_W = 220
 BTN_X = 400 - BTN_W // 2
-BTN_Y = [205, 275, 345, 415, 485]
+BTN_Y = [175, 235, 295, 355, 415, 475]
 
 btn_sorting = Button((BTN_X, BTN_Y[0], BTN_W, 50), "Ordenación")
 btn_graphs = Button((BTN_X, BTN_Y[1], BTN_W, 50), "Recorrido de Grafos")
 btn_math_root_finding = Button((BTN_X, BTN_Y[2], BTN_W, 50), "Búsqueda de Raíces")
 btn_search = Button((BTN_X, BTN_Y[3], BTN_W, 50), "Busqueda en listas")
-btn_exit = Button((BTN_X, BTN_Y[4], BTN_W, 50), "Salir")
+btn_text = Button((BTN_X, BTN_Y[4], BTN_W, 50), "Busqueda de texto")
+btn_exit = Button((BTN_X, BTN_Y[5], BTN_W, 50), "Salir")
 
 # ---- Animación ----
 anim_start = time.time()
@@ -63,6 +65,9 @@ while running:
                 if btn_search.clicked(event.pos):
                     run_search_mode(screen)
                     anim_start = time.time()
+                if btn_text.clicked(event.pos):
+                    run_text_mode(screen)
+                    anim_start = time.time()
                 if btn_exit.clicked(event.pos):
                     running = False
 
@@ -71,7 +76,7 @@ while running:
     screen.blit(title, title.get_rect(center=(400, 120)))
 
     for btn, y in zip(
-        [btn_sorting, btn_graphs, btn_math_root_finding, btn_search, btn_exit],
+        [btn_sorting, btn_graphs, btn_math_root_finding, btn_search, btn_text, btn_exit],
         BTN_Y
     ):
         btn.rect.y = y + offset_y
