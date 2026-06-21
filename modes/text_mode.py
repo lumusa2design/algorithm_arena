@@ -1,8 +1,9 @@
 import pygame
 from ui import Button
 from text_algorithms.kmp import kmp
+from text_algorithms.rabin_karp import rabin_karp
 
-ALGORITHMS = {'KMP': kmp}
+ALGORITHMS = {'KMP': kmp, 'Rabin-Karp': rabin_karp}
 
 
 def run_text_mode(screen):

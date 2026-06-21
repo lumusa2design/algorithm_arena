@@ -1,5 +1,6 @@
 import unittest
 from text_algorithms.kmp import kmp
+from text_algorithms.rabin_karp import rabin_karp
 
 
 class TextSearchTest(unittest.TestCase):
@@ -7,3 +8,9 @@ class TextSearchTest(unittest.TestCase):
         self.assertEqual(list(kmp('ABABABA', 'ABA'))[-1]['matches'], [0, 2, 4])
         self.assertEqual(list(kmp('hola', 'xyz'))[-1]['matches'], [])
         self.assertEqual(list(kmp('', 'a'))[-1]['matches'], [])
+
+    def test_rabin_karp_collisions_and_overlaps(self):
+        self.assertEqual(list(rabin_karp('ABABABA', 'ABA'))[-1]['matches'], [0, 2, 4])
+        self.assertEqual(list(rabin_karp('hola', 'xyz'))[-1]['matches'], [])
+        self.assertEqual(list(rabin_karp('', 'a'))[-1]['matches'], [])
+        self.assertEqual(list(rabin_karp('A', chr(ord('A') + 101)))[-1]['matches'], [])
