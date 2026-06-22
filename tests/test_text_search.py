@@ -1,6 +1,7 @@
 import unittest
 from text_algorithms.kmp import kmp
 from text_algorithms.rabin_karp import rabin_karp
+from text_algorithms.boyer_moore import boyer_moore
 
 
 class TextSearchTest(unittest.TestCase):
@@ -14,3 +15,8 @@ class TextSearchTest(unittest.TestCase):
         self.assertEqual(list(rabin_karp('hola', 'xyz'))[-1]['matches'], [])
         self.assertEqual(list(rabin_karp('', 'a'))[-1]['matches'], [])
         self.assertEqual(list(rabin_karp('A', chr(ord('A') + 101)))[-1]['matches'], [])
+
+    def test_boyer_moore(self):
+        self.assertEqual(list(boyer_moore('ABABABA', 'ABA'))[-1]['matches'], [0, 2, 4])
+        self.assertEqual(list(boyer_moore('hola', 'xyz'))[-1]['matches'], [])
+        self.assertEqual(list(boyer_moore('', 'a'))[-1]['matches'], [])
