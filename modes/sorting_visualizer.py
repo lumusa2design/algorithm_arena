@@ -18,6 +18,7 @@ from sorting.radix_sort import radix_sort
 from sorting.bucket_sort import bucket_sort
 from sorting.three_way_quick_sort import three_way_quick_sort
 from sorting.tim_sort import tim_sort
+from sorting.bitonic_sort import bitonic_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -40,6 +41,7 @@ ALGO_MAP = {
     "Bucket Sort": bucket_sort,
     "3-Way Quick Sort": three_way_quick_sort,
     "Tim Sort (simple)": tim_sort,
+    "Bitonic Sort": bitonic_sort,
 }
 
 
@@ -48,7 +50,8 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
     font = pygame.font.SysFont("consolas", 20)
     small = pygame.font.SysFont("consolas", 16)
     names = [left_algo] + ([right_algo] if mode == "COMPARE" else [])
-    base = [random.randint(10, 100) for _ in range(40)]
+    # Bitonic Sort requires a power-of-two input size.
+    base = [random.randint(10, 100) for _ in range(32 if 'Bitonic Sort' in names else 40)]
     playback = SortingPlayback(base, *(ALGO_MAP[name] for name in names))
     btn_prev = Button((150, 540, 145, 40), "<- Paso")
     btn_play = Button((325, 540, 150, 40), "Reproducir")
