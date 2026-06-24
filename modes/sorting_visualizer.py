@@ -19,6 +19,7 @@ from sorting.bucket_sort import bucket_sort
 from sorting.three_way_quick_sort import three_way_quick_sort
 from sorting.tim_sort import tim_sort
 from sorting.bitonic_sort import bitonic_sort
+from sorting.cycle_sort import cycle_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -42,6 +43,7 @@ ALGO_MAP = {
     "3-Way Quick Sort": three_way_quick_sort,
     "Tim Sort (simple)": tim_sort,
     "Bitonic Sort": bitonic_sort,
+    "Cycle Sort": cycle_sort,
 }
 
 
@@ -93,7 +95,7 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
             action = events[i]
             highlight = None if action is None else {
                 "indices": (action[1], action[2]),
-                "color": {"compare": (255, 90, 90), "pivot": (255, 90, 90), "swap": (90, 255, 140),
+                "color": {"compare": (255, 90, 90), "pivot": (255, 90, 90), "held_compare": (255, 90, 90), "swap": (90, 255, 140),
                           "write": (90, 180, 255), "count": (240, 190, 80),
                           "bucket": (240, 190, 80)}.get(action[0], (255, 255, 255)),
             }
@@ -108,7 +110,8 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
                 "Escribe en posicion %s" % action[1] if action and action[0] == "write" else
                 "Cuenta el valor en posicion %s" % action[1] if action and action[0] == "count" else
                 "Distribuye valor de posicion %s" % action[1] if action and action[0] == "bucket" else
-                "Compara posicion %s con pivote" % action[1] if action and action[0] == "pivot" else "Preparado"
+                "Compara posicion %s con pivote" % action[1] if action and action[0] == "pivot" else
+                "Compara posicion %s con valor guardado" % action[1] if action and action[0] == "held_compare" else "Preparado"
             )
             screen.blit(small.render(name + ": " + description, True, (220, 220, 220)), (20, 390 + 24 * i))
         screen.blit(small.render("Paso %d | Rojo: compara  Verde: intercambia  Azul: escribe" % playback.index, True, (190, 190, 190)), (20, 460))

@@ -6,7 +6,7 @@ MODULES = (
     'insertion_sort', 'selection_sort', 'gnome_sort', 'cocktail_sort',
     'odd_even_sort', 'shell_sort', 'pancake_sort', 'heap_sort',
     'counting_sort', 'merge_sort', 'radix_sort', 'bucket_sort',
-    'three_way_quick_sort', 'tim_sort',
+    'three_way_quick_sort', 'tim_sort', 'cycle_sort',
 )
 
 
@@ -21,7 +21,7 @@ class SortingAlgorithmsTest(unittest.TestCase):
                 with self.subTest(algorithm=name, input=original):
                     values = list(original)
                     for kind, a, b in algorithm(values):
-                        self.assertIn(kind, ('compare', 'swap', 'write', 'count', 'bucket', 'pivot'))
+                        self.assertIn(kind, ('compare', 'swap', 'write', 'count', 'bucket', 'pivot', 'held_compare'))
                         self.assertTrue(0 <= a < len(values) and 0 <= b < len(values))
                     self.assertEqual(values, sorted(original))
 
