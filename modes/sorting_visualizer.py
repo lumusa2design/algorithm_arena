@@ -20,6 +20,7 @@ from sorting.three_way_quick_sort import three_way_quick_sort
 from sorting.tim_sort import tim_sort
 from sorting.bitonic_sort import bitonic_sort
 from sorting.cycle_sort import cycle_sort
+from sorting.bogo_sort import bogo_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -44,6 +45,7 @@ ALGO_MAP = {
     "Tim Sort (simple)": tim_sort,
     "Bitonic Sort": bitonic_sort,
     "Cycle Sort": cycle_sort,
+    "Bogo Sort": bogo_sort,
 }
 
 
@@ -53,7 +55,8 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
     small = pygame.font.SysFont("consolas", 16)
     names = [left_algo] + ([right_algo] if mode == "COMPARE" else [])
     # Bitonic Sort requires a power-of-two input size.
-    base = [random.randint(10, 100) for _ in range(32 if 'Bitonic Sort' in names else 40)]
+    size = 4 if 'Bogo Sort' in names else 32 if 'Bitonic Sort' in names else 40
+    base = [random.randint(10, 100) for _ in range(size)]
     playback = SortingPlayback(base, *(ALGO_MAP[name] for name in names))
     btn_prev = Button((150, 540, 145, 40), "<- Paso")
     btn_play = Button((325, 540, 150, 40), "Reproducir")
@@ -104,14 +107,15 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
         pygame.draw.rect(screen, (25, 25, 25), (0, 380, 800, 140))
         for i, name in enumerate(names):
             action = events[i]
-            description = "Terminado" if finished[i] else (
+            description = "Limite de intentos alcanzado" if finished[i] and action and action[0] == "limit" else "Terminado" if finished[i] else (
                 "Compara posiciones %s y %s" % (action[1], action[2]) if action and action[0] == "compare" else
                 "Intercambia posiciones %s y %s" % (action[1], action[2]) if action and action[0] == "swap" else
                 "Escribe en posicion %s" % action[1] if action and action[0] == "write" else
                 "Cuenta el valor en posicion %s" % action[1] if action and action[0] == "count" else
                 "Distribuye valor de posicion %s" % action[1] if action and action[0] == "bucket" else
                 "Compara posicion %s con pivote" % action[1] if action and action[0] == "pivot" else
-                "Compara posicion %s con valor guardado" % action[1] if action and action[0] == "held_compare" else "Preparado"
+                "Compara posicion %s con valor guardado" % action[1] if action and action[0] == "held_compare" else
+                "Limite de intentos alcanzado" if action and action[0] == "limit" else "Preparado"
             )
             screen.blit(small.render(name + ": " + description, True, (220, 220, 220)), (20, 390 + 24 * i))
         screen.blit(small.render("Paso %d | Rojo: compara  Verde: intercambia  Azul: escribe" % playback.index, True, (190, 190, 190)), (20, 460))

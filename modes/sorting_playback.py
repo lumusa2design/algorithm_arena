@@ -34,6 +34,9 @@ class SortingPlayback:
                     event = next(gen)
                 except StopIteration:
                     self.done[i] = True
+                    previous_event = self.history[-1][1][i]
+                    if previous_event and previous_event[0] == 'limit':
+                        event = previous_event
             events.append(event)
         self.history.append(self._snapshot(events))
         self.index += 1
