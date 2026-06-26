@@ -1,0 +1,65 @@
+import random
+import pygame
+from ui import Button
+from structures.stack import Stack
+
+STRUCTURES = {'Pila (LIFO)': Stack}
+
+
+def run_structure_mode(screen):
+    clock = pygame.time.Clock()
+    font = pygame.font.SysFont('consolas', 19)
+    small = pygame.font.SysFont('consolas', 15)
+    names = list(STRUCTURES)
+    index = 0
+    structure = STRUCTURES[names[index]]()
+    message = 'Inserta o extrae valores'
+    buttons = {'back': Button((20, 20, 120, 40), 'Volver'),
+               'kind': Button((180, 90, 250, 40), names[index]),
+               'push': Button((105, 480, 160, 40), 'Insertar'),
+               'pop': Button((320, 480, 160, 40), 'Extraer'),
+               'clear': Button((535, 480, 160, 40), 'Reiniciar')}
+    while True:
+        clock.tick(60)
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                raise SystemExit
+            if event.type != pygame.MOUSEBUTTONDOWN:
+                continue
+            if buttons['back'].clicked(event.pos):
+                return
+            if buttons['kind'].clicked(event.pos):
+                index = (index + 1) % len(names)
+                structure = STRUCTURES[names[index]]()
+                buttons['kind'].text = names[index]
+                message = 'Estructura reiniciada'
+            if buttons['push'].clicked(event.pos):
+                if len(structure.snapshot()) >= 12:
+                    message = 'Limite visual: 12 elementos'
+                else:
+                    value = random.randint(1, 99)
+                    structure.push(value)
+                    message = f'Insertado: {value}'
+            if buttons['pop'].clicked(event.pos):
+                try:
+                    message = f'Extraido: {structure.pop()}'
+                except IndexError:
+                    message = 'La estructura esta vacia'
+            if buttons['clear'].clicked(event.pos):
+                structure = STRUCTURES[names[index]]()
+                message = 'Estructura reiniciada'
+        screen.fill((20, 20, 20))
+        screen.blit(font.render('Estructuras de datos', True, (255, 255, 255)), (260, 25))
+        screen.blit(small.render(message, True, (220, 220, 220)), (120, 430))
+        values = structure.snapshot()
+        for i, value in enumerate(values):
+            x, y = 55 + (i % 6) * 115, 180 + (i // 6) * 95
+            pygame.draw.rect(screen, (65, 110, 150), (x, y, 85, 55), border_radius=6)
+            label = font.render(str(value), True, (255, 255, 255))
+            screen.blit(label, label.get_rect(center=(x + 42, y + 27)))
+            screen.blit(small.render(str(i), True, (190, 190, 190)), (x + 35, y + 60))
+        screen.blit(small.render('Pila: se extrae el ultimo elemento', True, (190, 190, 190)), (100, 370))
+        for button in buttons.values():
+            button.draw(screen, small, pygame.mouse.get_pos())
+        pygame.display.flip()
