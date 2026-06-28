@@ -1,6 +1,7 @@
 import unittest
 from structures.stack import Stack
 from structures.queue import Queue
+from structures.linked_list import LinkedList
 
 
 class StackTest(unittest.TestCase):
@@ -25,3 +26,17 @@ class QueueTest(unittest.TestCase):
         self.assertEqual(queue.pop(), 2)
         with self.assertRaises(IndexError):
             queue.pop()
+
+
+class LinkedListTest(unittest.TestCase):
+    def test_nodes_and_removal(self):
+        linked = LinkedList()
+        for value in (1, 2, 3):
+            linked.push(value)
+        self.assertEqual(linked.head.next.value, 2)
+        self.assertEqual(linked.pop(), 1)
+        self.assertEqual(linked.snapshot(), (2, 3))
+        self.assertEqual(linked.pop(), 2)
+        self.assertEqual(linked.pop(), 3)
+        with self.assertRaises(IndexError):
+            linked.pop()

@@ -3,8 +3,9 @@ import pygame
 from ui import Button
 from structures.stack import Stack
 from structures.queue import Queue
+from structures.linked_list import LinkedList
 
-STRUCTURES = {'Pila (LIFO)': Stack, 'Cola (FIFO)': Queue}
+STRUCTURES = {'Pila (LIFO)': Stack, 'Cola (FIFO)': Queue, 'Lista enlazada': LinkedList}
 
 
 def run_structure_mode(screen):
@@ -60,7 +61,11 @@ def run_structure_mode(screen):
             label = font.render(str(value), True, (255, 255, 255))
             screen.blit(label, label.get_rect(center=(x + 42, y + 27)))
             screen.blit(small.render(str(i), True, (190, 190, 190)), (x + 35, y + 60))
-        description = 'Pila: se extrae el ultimo elemento' if isinstance(structure, Stack) else 'Cola: se extrae el primer elemento'
+            if isinstance(structure, LinkedList) and i + 1 < len(values) and i % 6 != 5:
+                screen.blit(font.render('->', True, (220, 220, 220)), (x + 85, y + 17))
+        description = ('Pila: se extrae el ultimo elemento' if isinstance(structure, Stack) else
+                       'Cola: se extrae el primer elemento' if isinstance(structure, Queue) else
+                       'Lista: cada nodo apunta al siguiente')
         screen.blit(small.render(description, True, (190, 190, 190)), (100, 370))
         for button in buttons.values():
             button.draw(screen, small, pygame.mouse.get_pos())
