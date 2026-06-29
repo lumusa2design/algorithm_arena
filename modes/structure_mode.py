@@ -4,8 +4,10 @@ from ui import Button
 from structures.stack import Stack
 from structures.queue import Queue
 from structures.linked_list import LinkedList
+from structures.double_linked_list import DoubleLinkedList
 
-STRUCTURES = {'Pila (LIFO)': Stack, 'Cola (FIFO)': Queue, 'Lista enlazada': LinkedList}
+STRUCTURES = {'Pila (LIFO)': Stack, 'Cola (FIFO)': Queue, 'Lista enlazada': LinkedList,
+              'Lista doble': DoubleLinkedList}
 
 
 def run_structure_mode(screen):
@@ -61,10 +63,11 @@ def run_structure_mode(screen):
             label = font.render(str(value), True, (255, 255, 255))
             screen.blit(label, label.get_rect(center=(x + 42, y + 27)))
             screen.blit(small.render(str(i), True, (190, 190, 190)), (x + 35, y + 60))
-            if isinstance(structure, LinkedList) and i + 1 < len(values) and i % 6 != 5:
-                screen.blit(font.render('->', True, (220, 220, 220)), (x + 85, y + 17))
+            if isinstance(structure, (LinkedList, DoubleLinkedList)) and i + 1 < len(values) and i % 6 != 5:
+                screen.blit(small.render('<->' if isinstance(structure, DoubleLinkedList) else '->', True, (220, 220, 220)), (x + 85, y + 17))
         description = ('Pila: se extrae el ultimo elemento' if isinstance(structure, Stack) else
                        'Cola: se extrae el primer elemento' if isinstance(structure, Queue) else
+                       'Lista doble: enlaces en ambos sentidos' if isinstance(structure, DoubleLinkedList) else
                        'Lista: cada nodo apunta al siguiente')
         screen.blit(small.render(description, True, (190, 190, 190)), (100, 370))
         for button in buttons.values():

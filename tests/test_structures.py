@@ -2,6 +2,7 @@ import unittest
 from structures.stack import Stack
 from structures.queue import Queue
 from structures.linked_list import LinkedList
+from structures.double_linked_list import DoubleLinkedList
 
 
 class StackTest(unittest.TestCase):
@@ -38,5 +39,19 @@ class LinkedListTest(unittest.TestCase):
         self.assertEqual(linked.snapshot(), (2, 3))
         self.assertEqual(linked.pop(), 2)
         self.assertEqual(linked.pop(), 3)
+        with self.assertRaises(IndexError):
+            linked.pop()
+
+
+class DoubleLinkedListTest(unittest.TestCase):
+    def test_links_and_tail(self):
+        linked = DoubleLinkedList()
+        linked.push(1)
+        linked.push(2)
+        self.assertIs(linked.head.next.prev, linked.head)
+        self.assertEqual(linked.pop(), 1)
+        self.assertIsNone(linked.head.prev)
+        self.assertEqual(linked.pop(), 2)
+        self.assertIsNone(linked.tail)
         with self.assertRaises(IndexError):
             linked.pop()
