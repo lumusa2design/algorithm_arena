@@ -3,6 +3,7 @@ from structures.stack import Stack
 from structures.queue import Queue
 from structures.linked_list import LinkedList
 from structures.double_linked_list import DoubleLinkedList
+from structures.heap import Heap
 
 
 class StackTest(unittest.TestCase):
@@ -55,3 +56,13 @@ class DoubleLinkedListTest(unittest.TestCase):
         self.assertIsNone(linked.tail)
         with self.assertRaises(IndexError):
             linked.pop()
+
+
+class HeapTest(unittest.TestCase):
+    def test_extract_minimum(self):
+        heap = Heap()
+        for value in (8, 3, 5, 1, 3):
+            heap.push(value)
+        self.assertEqual([heap.pop() for _ in range(5)], [1, 3, 3, 5, 8])
+        with self.assertRaises(IndexError):
+            heap.pop()

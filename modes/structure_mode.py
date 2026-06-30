@@ -1,13 +1,15 @@
 import random
+import math
 import pygame
 from ui import Button
 from structures.stack import Stack
 from structures.queue import Queue
 from structures.linked_list import LinkedList
 from structures.double_linked_list import DoubleLinkedList
+from structures.heap import Heap
 
 STRUCTURES = {'Pila (LIFO)': Stack, 'Cola (FIFO)': Queue, 'Lista enlazada': LinkedList,
-              'Lista doble': DoubleLinkedList}
+              'Lista doble': DoubleLinkedList, 'Monticulo minimo': Heap}
 
 
 def run_structure_mode(screen):
@@ -57,7 +59,20 @@ def run_structure_mode(screen):
         screen.blit(font.render('Estructuras de datos', True, (255, 255, 255)), (260, 25))
         screen.blit(small.render(message, True, (220, 220, 220)), (120, 430))
         values = structure.snapshot()
+        if isinstance(structure, Heap):
+            def tree_position(i):
+                level = int(math.log2(i + 1))
+                place = i - (2 ** level - 1)
+                return (int((place + 1) * 800 / (2 ** level + 1)), 160 + level * 65)
+            for i in range(1, len(values)):
+                pygame.draw.line(screen, (140, 140, 140), tree_position((i - 1) // 2), tree_position(i), 2)
         for i, value in enumerate(values):
+            if isinstance(structure, Heap):
+                x, y = tree_position(i)
+                pygame.draw.circle(screen, (65, 110, 150), (x, y), 22)
+                label = font.render(str(value), True, (255, 255, 255))
+                screen.blit(label, label.get_rect(center=(x, y)))
+                continue
             x, y = 55 + (i % 6) * 115, 180 + (i // 6) * 95
             pygame.draw.rect(screen, (65, 110, 150), (x, y, 85, 55), border_radius=6)
             label = font.render(str(value), True, (255, 255, 255))
@@ -67,6 +82,7 @@ def run_structure_mode(screen):
                 screen.blit(small.render('<->' if isinstance(structure, DoubleLinkedList) else '->', True, (220, 220, 220)), (x + 85, y + 17))
         description = ('Pila: se extrae el ultimo elemento' if isinstance(structure, Stack) else
                        'Cola: se extrae el primer elemento' if isinstance(structure, Queue) else
+                       'Monticulo: cada padre es menor o igual que sus hijos' if isinstance(structure, Heap) else
                        'Lista doble: enlaces en ambos sentidos' if isinstance(structure, DoubleLinkedList) else
                        'Lista: cada nodo apunta al siguiente')
         screen.blit(small.render(description, True, (190, 190, 190)), (100, 370))
