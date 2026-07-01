@@ -7,9 +7,10 @@ from structures.queue import Queue
 from structures.linked_list import LinkedList
 from structures.double_linked_list import DoubleLinkedList
 from structures.heap import Heap
+from structures.binary_tree import BinaryTree
 
 STRUCTURES = {'Pila (LIFO)': Stack, 'Cola (FIFO)': Queue, 'Lista enlazada': LinkedList,
-              'Lista doble': DoubleLinkedList, 'Monticulo minimo': Heap}
+              'Lista doble': DoubleLinkedList, 'Monticulo minimo': Heap, 'Arbol binario': BinaryTree}
 
 
 def run_structure_mode(screen):
@@ -59,6 +60,26 @@ def run_structure_mode(screen):
         screen.blit(font.render('Estructuras de datos', True, (255, 255, 255)), (260, 25))
         screen.blit(small.render(message, True, (220, 220, 220)), (120, 430))
         values = structure.snapshot()
+        if isinstance(structure, BinaryTree):
+            nodes = structure.nodes()
+            max_depth = max((len(path) for path, _ in nodes), default=0)
+            coordinates = {}
+            for path, value in nodes:
+                lo, hi = 20, 780
+                for direction in path:
+                    middle = (lo + hi) / 2
+                    if direction == 'L':
+                        hi = middle
+                    else:
+                        lo = middle
+                coordinates[path] = (int((lo + hi) / 2), int(155 + len(path) * 195 / max(1, max_depth)))
+            for path, _ in nodes:
+                if path:
+                    pygame.draw.line(screen, (140, 140, 140), coordinates[path[:-1]], coordinates[path], 2)
+            for path, value in nodes:
+                pygame.draw.circle(screen, (65, 110, 150), coordinates[path], 17)
+                label = small.render(str(value), True, (255, 255, 255))
+                screen.blit(label, label.get_rect(center=coordinates[path]))
         if isinstance(structure, Heap):
             def tree_position(i):
                 level = int(math.log2(i + 1))
@@ -67,6 +88,8 @@ def run_structure_mode(screen):
             for i in range(1, len(values)):
                 pygame.draw.line(screen, (140, 140, 140), tree_position((i - 1) // 2), tree_position(i), 2)
         for i, value in enumerate(values):
+            if isinstance(structure, BinaryTree):
+                continue
             if isinstance(structure, Heap):
                 x, y = tree_position(i)
                 pygame.draw.circle(screen, (65, 110, 150), (x, y), 22)
@@ -83,6 +106,7 @@ def run_structure_mode(screen):
         description = ('Pila: se extrae el ultimo elemento' if isinstance(structure, Stack) else
                        'Cola: se extrae el primer elemento' if isinstance(structure, Queue) else
                        'Monticulo: cada padre es menor o igual que sus hijos' if isinstance(structure, Heap) else
+                       'Arbol: menores a la izquierda; se extrae el minimo' if isinstance(structure, BinaryTree) else
                        'Lista doble: enlaces en ambos sentidos' if isinstance(structure, DoubleLinkedList) else
                        'Lista: cada nodo apunta al siguiente')
         screen.blit(small.render(description, True, (190, 190, 190)), (100, 370))

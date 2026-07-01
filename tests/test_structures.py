@@ -4,6 +4,7 @@ from structures.queue import Queue
 from structures.linked_list import LinkedList
 from structures.double_linked_list import DoubleLinkedList
 from structures.heap import Heap
+from structures.binary_tree import BinaryTree
 
 
 class StackTest(unittest.TestCase):
@@ -66,3 +67,14 @@ class HeapTest(unittest.TestCase):
         self.assertEqual([heap.pop() for _ in range(5)], [1, 3, 3, 5, 8])
         with self.assertRaises(IndexError):
             heap.pop()
+
+
+class BinaryTreeTest(unittest.TestCase):
+    def test_insert_and_extract(self):
+        tree = BinaryTree()
+        for value in (5, 2, 8, 2, 1):
+            tree.push(value)
+        self.assertEqual(tree.snapshot(), (1, 2, 2, 5, 8))
+        self.assertEqual([tree.pop() for _ in range(5)], [1, 2, 2, 5, 8])
+        with self.assertRaises(IndexError):
+            tree.pop()
