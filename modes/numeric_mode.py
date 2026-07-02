@@ -1,0 +1,69 @@
+import pygame
+from ui import Button
+from numeric.fibonacci import fibonacci
+
+ALGORITHMS = {'Fibonacci': fibonacci}
+
+
+def run_numeric_mode(screen):
+    clock = pygame.time.Clock()
+    font = pygame.font.SysFont('consolas', 19)
+    small = pygame.font.SysFont('consolas', 15)
+    names = list(ALGORITHMS)
+    index = 0
+    numbers, active = ['10', '4'], 0
+    steps, position = [], -1
+    fields = [pygame.Rect(190, 155, 110, 40), pygame.Rect(470, 155, 110, 40)]
+    buttons = {'back': Button((20, 20, 120, 40), 'Volver'),
+               'kind': Button((200, 80, 250, 40), names[0]),
+               'run': Button((500, 80, 150, 40), 'Calcular'),
+               'prev': Button((200, 520, 160, 40), '<- Paso'),
+               'next': Button((440, 520, 160, 40), 'Paso ->')}
+    while True:
+        clock.tick(60)
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                raise SystemExit
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_BACKSPACE:
+                    numbers[active] = numbers[active][:-1]
+                elif event.unicode.isdigit() and len(numbers[active]) < 2:
+                    numbers[active] += event.unicode
+                steps, position = [], -1
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                for i, rect in enumerate(fields):
+                    if rect.collidepoint(event.pos):
+                        active = i
+                if buttons['back'].clicked(event.pos):
+                    return
+                if buttons['kind'].clicked(event.pos):
+                    index = (index + 1) % len(names)
+                    buttons['kind'].text = names[index]
+                    steps, position = [], -1
+                if buttons['run'].clicked(event.pos) and all(numbers):
+                    n, other = (min(40, int(value)) for value in numbers)
+                    numbers = [str(n), str(other)]
+                    steps = list(ALGORITHMS[names[index]](n, other))
+                    position = 0
+                if buttons['prev'].clicked(event.pos) and position > 0:
+                    position -= 1
+                if buttons['next'].clicked(event.pos) and position + 1 < len(steps):
+                    position += 1
+        screen.fill((20, 20, 20))
+        screen.blit(font.render('Algoritmos numericos', True, (255, 255, 255)), (260, 25))
+        for i, rect in enumerate(fields):
+            pygame.draw.rect(screen, (90, 150, 200) if active == i else (80, 80, 80), rect, 2)
+            screen.blit(font.render(('n = ' if i == 0 else 'm = ') + numbers[i], True, (255, 255, 255)), (rect.x + 6, rect.y + 8))
+        if position >= 0:
+            state = steps[position]
+            for i, value in enumerate(state.get('values', [])[-24:]):
+                x, y = 35 + (i % 6) * 125, 245 + (i // 6) * 43
+                label = str(value)
+                pygame.draw.rect(screen, (60, 105, 145), (x, y, 110, 34), border_radius=4)
+                screen.blit(small.render(label[:12], True, (255, 255, 255)), (x + 5, y + 8))
+            screen.blit(small.render(state.get('message', '')[:90], True, (230, 230, 230)), (35, 450))
+            screen.blit(small.render(f'Paso {position + 1} de {len(steps)}', True, (200, 200, 200)), (35, 478))
+        for button in buttons.values():
+            button.draw(screen, small, pygame.mouse.get_pos())
+        pygame.display.flip()

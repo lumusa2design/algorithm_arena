@@ -7,6 +7,7 @@ from modes.math_root_finding_mode import run_math_root_finding_mode
 from modes.search_mode import run_search_mode
 from modes.text_mode import run_text_mode
 from modes.structure_mode import run_structure_mode
+from modes.numeric_mode import run_numeric_mode
 
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
@@ -21,7 +22,7 @@ state = STATE_MAIN
 # ---- Layout ----
 BTN_W = 220
 BTN_X = 400 - BTN_W // 2
-BTN_Y = [155, 207, 259, 311, 363, 415, 467]
+BTN_Y = [140, 188, 236, 284, 332, 380, 428, 476]
 
 btn_sorting = Button((BTN_X, BTN_Y[0], BTN_W, 50), "Ordenación")
 btn_graphs = Button((BTN_X, BTN_Y[1], BTN_W, 50), "Recorrido de Grafos")
@@ -29,7 +30,8 @@ btn_math_root_finding = Button((BTN_X, BTN_Y[2], BTN_W, 50), "Búsqueda de Raíc
 btn_search = Button((BTN_X, BTN_Y[3], BTN_W, 50), "Busqueda en listas")
 btn_text = Button((BTN_X, BTN_Y[4], BTN_W, 50), "Busqueda de texto")
 btn_structures = Button((BTN_X, BTN_Y[5], BTN_W, 50), "Estructuras")
-btn_exit = Button((BTN_X, BTN_Y[6], BTN_W, 50), "Salir")
+btn_numeric = Button((BTN_X, BTN_Y[6], BTN_W, 45), "Numericos")
+btn_exit = Button((BTN_X, BTN_Y[7], BTN_W, 45), "Salir")
 
 # ---- Animación ----
 anim_start = time.time()
@@ -73,6 +75,9 @@ while running:
                 if btn_structures.clicked(event.pos):
                     run_structure_mode(screen)
                     anim_start = time.time()
+                if btn_numeric.clicked(event.pos):
+                    run_numeric_mode(screen)
+                    anim_start = time.time()
                 if btn_exit.clicked(event.pos):
                     running = False
 
@@ -81,7 +86,7 @@ while running:
     screen.blit(title, title.get_rect(center=(400, 120)))
 
     for btn, y in zip(
-        [btn_sorting, btn_graphs, btn_math_root_finding, btn_search, btn_text, btn_structures, btn_exit],
+        [btn_sorting, btn_graphs, btn_math_root_finding, btn_search, btn_text, btn_structures, btn_numeric, btn_exit],
         BTN_Y
     ):
         btn.rect.y = y + offset_y
