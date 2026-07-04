@@ -1,9 +1,10 @@
 import pygame
 from ui import Button
 from numeric.fibonacci import fibonacci
+from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
