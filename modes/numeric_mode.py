@@ -1,11 +1,12 @@
 import pygame
 from ui import Button
 from numeric.fibonacci import fibonacci
+from numeric.euclid import euclid
 from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
