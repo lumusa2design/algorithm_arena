@@ -3,8 +3,9 @@ from ui import Button
 from text_algorithms.kmp import kmp
 from text_algorithms.rabin_karp import rabin_karp
 from text_algorithms.boyer_moore import boyer_moore
+from text_algorithms.rot13 import rot13
 
-ALGORITHMS = {'KMP': kmp, 'Rabin-Karp': rabin_karp, 'Boyer-Moore': boyer_moore}
+ALGORITHMS = {'KMP': kmp, 'Rabin-Karp': rabin_karp, 'Boyer-Moore': boyer_moore, 'ROT13': rot13}
 
 
 def run_text_mode(screen):
@@ -64,12 +65,16 @@ def run_text_mode(screen):
             pygame.draw.rect(screen, color, (30 + cell*i, 295, 20, 28))
             screen.blit(small.render(char, True, (255, 255, 255)), (34 + cell*i, 301))
         if state:
-            for j, char in enumerate(fields['pattern']):
-                x = 30 + cell * (state['offset'] + j)
-                if 30 <= x <= 730:
-                    screen.blit(small.render(char, True, (100, 240, 150)), (x + 4, 338))
+            if 'output' in state:
+                screen.blit(small.render('Resultado: ' + state['output'], True, (100, 240, 150)), (30, 338))
+            else:
+                for j, char in enumerate(fields['pattern']):
+                    x = 30 + cell * (state['offset'] + j)
+                    if 30 <= x <= 730:
+                        screen.blit(small.render(char, True, (100, 240, 150)), (x + 4, 338))
             screen.blit(small.render(state['message'][:90], True, (230, 230, 230)), (30, 400))
-            screen.blit(small.render('Coincidencias: ' + str(state['matches']), True, (230, 230, 230)), (30, 430))
+            if 'output' not in state:
+                screen.blit(small.render('Coincidencias: ' + str(state['matches']), True, (230, 230, 230)), (30, 430))
         for button in buttons.values():
             button.draw(screen, small, pygame.mouse.get_pos())
         pygame.display.flip()
