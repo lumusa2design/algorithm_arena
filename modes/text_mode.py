@@ -4,8 +4,9 @@ from text_algorithms.kmp import kmp
 from text_algorithms.rabin_karp import rabin_karp
 from text_algorithms.boyer_moore import boyer_moore
 from text_algorithms.rot13 import rot13
+from text_algorithms.caesar import caesar
 
-ALGORITHMS = {'KMP': kmp, 'Rabin-Karp': rabin_karp, 'Boyer-Moore': boyer_moore, 'ROT13': rot13}
+ALGORITHMS = {'KMP': kmp, 'Rabin-Karp': rabin_karp, 'Boyer-Moore': boyer_moore, 'ROT13': rot13, 'Cesar': caesar}
 
 
 def run_text_mode(screen):
@@ -54,7 +55,8 @@ def run_text_mode(screen):
                     current += 1
         screen.fill((20, 20, 20))
         screen.blit(font.render('Busqueda de patrones', True, (255, 255, 255)), (275, 25))
-        for name, rect, label in [('text', text_rect, 'Texto'), ('pattern', pattern_rect, 'Patron')]:
+        key_label = 'Clave' if names[selected] == 'Cesar' else 'Patron'
+        for name, rect, label in [('text', text_rect, 'Texto'), ('pattern', pattern_rect, key_label)]:
             pygame.draw.rect(screen, (80, 120, 160) if active == name else (65, 65, 65), rect, 2)
             screen.blit(font.render(label + ':', True, (220, 220, 220)), (30, rect.y + 7))
             screen.blit(font.render(fields[name], True, (255, 255, 255)), (rect.x + 6, rect.y + 7))
