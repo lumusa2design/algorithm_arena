@@ -1,0 +1,16 @@
+import importlib
+import random
+import unittest
+
+
+class DifferentialTests(unittest.TestCase):
+
+    def test_sort_adaptive_sort(self):
+        algorithm = getattr(importlib.import_module('sorting.adaptive_sort'), 'adaptive_sort')
+        rng = random.Random(2026)
+        for length in range(17):
+            for _ in range(8):
+                values = [rng.randint(-20, 20) for _ in range(length)]
+                expected = sorted(values)
+                list(algorithm(values))
+                self.assertEqual(values, expected)
