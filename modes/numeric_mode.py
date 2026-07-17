@@ -1,6 +1,7 @@
 import pygame
 from ui import Button
 from numeric.fibonacci import fibonacci
+from numeric.max_number import max_number
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -10,7 +11,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -68,9 +69,13 @@ def run_numeric_mode(screen):
             for i, value in enumerate(state.get('values', [])[-24:]):
                 x, y = 35 + (i % 6) * 125, 245 + (i // 6) * 43
                 label = str(value)
-                pygame.draw.rect(screen, (60, 105, 145), (x, y, 110, 34), border_radius=4)
+                original_index = max(0, len(state.get('values', [])) - 24) + i
+                color = (220, 100, 70) if state.get('focus') == original_index else (60, 105, 145)
+                pygame.draw.rect(screen, color, (x, y, 110, 34), border_radius=4)
                 screen.blit(small.render(label[:12], True, (255, 255, 255)), (x + 5, y + 8))
             screen.blit(small.render(state.get('message', '')[:90], True, (230, 230, 230)), (35, 450))
+            if names[index] in ('Maximo de lista', 'Minimo de lista', 'Media de lista'):
+                screen.blit(small.render('n: elementos | m: semilla de la lista', True, (190, 190, 190)), (35, 220))
             screen.blit(small.render(f'Paso {position + 1} de {len(steps)}', True, (200, 200, 200)), (35, 478))
         for button in buttons.values():
             button.draw(screen, small, pygame.mouse.get_pos())
