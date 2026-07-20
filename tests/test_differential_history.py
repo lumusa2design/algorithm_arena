@@ -24,3 +24,13 @@ class DifferentialTests(unittest.TestCase):
                 expected = sorted(values)
                 list(algorithm(values))
                 self.assertEqual(values, expected)
+
+    def test_sort_bitonic_sort(self):
+        algorithm = getattr(importlib.import_module('sorting.bitonic_sort'), 'bitonic_sort')
+        rng = random.Random(2026)
+        for length in (0, 1, 2, 4, 8, 16):
+            for _ in range(8):
+                values = [rng.randint(-20, 20) for _ in range(length)]
+                expected = sorted(values)
+                list(algorithm(values))
+                self.assertEqual(values, expected)
