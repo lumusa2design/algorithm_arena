@@ -4,6 +4,7 @@ from numeric.fibonacci import fibonacci
 from numeric.max_number import max_number
 from numeric.min_number import min_number
 from numeric.mean import mean
+from numeric.friendly_numbers import friendly_numbers
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -13,7 +14,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -39,7 +40,7 @@ def run_numeric_mode(screen):
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_BACKSPACE:
                     numbers[active] = numbers[active][:-1]
-                elif event.unicode.isdigit() and len(numbers[active]) < 2:
+                elif event.unicode.isdigit() and len(numbers[active]) < 3:
                     numbers[active] += event.unicode
                 steps, position = [], -1
             if event.type == pygame.MOUSEBUTTONDOWN:
@@ -53,7 +54,8 @@ def run_numeric_mode(screen):
                     buttons['kind'].text = names[index]
                     steps, position = [], -1
                 if buttons['run'].clicked(event.pos) and all(numbers):
-                    n, other = (min(40, int(value)) for value in numbers)
+                    limit = 999 if names[index] == 'Numeros amigos' else 40
+                    n, other = (min(limit, int(value)) for value in numbers)
                     numbers = [str(n), str(other)]
                     steps = list(ALGORITHMS[names[index]](n, other))
                     position = 0
