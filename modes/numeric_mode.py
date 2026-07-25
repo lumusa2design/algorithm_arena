@@ -5,6 +5,7 @@ from numeric.max_number import max_number
 from numeric.min_number import min_number
 from numeric.mean import mean
 from numeric.friendly_numbers import friendly_numbers
+from numeric.monte_carlo import monte_carlo
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -14,7 +15,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -54,7 +55,7 @@ def run_numeric_mode(screen):
                     buttons['kind'].text = names[index]
                     steps, position = [], -1
                 if buttons['run'].clicked(event.pos) and all(numbers):
-                    limit = 999 if names[index] == 'Numeros amigos' else 40
+                    limit = 999 if names[index] in ('Numeros amigos', 'Monte Carlo (pi)') else 40
                     n, other = (min(limit, int(value)) for value in numbers)
                     numbers = [str(n), str(other)]
                     steps = list(ALGORITHMS[names[index]](n, other))
@@ -70,6 +71,12 @@ def run_numeric_mode(screen):
             screen.blit(font.render(('n = ' if i == 0 else 'm = ') + numbers[i], True, (255, 255, 255)), (rect.x + 6, rect.y + 8))
         if position >= 0:
             state = steps[position]
+            if 'points' in state:
+                pygame.draw.rect(screen, (80, 80, 80), (260, 230, 210, 210), 1)
+                pygame.draw.arc(screen, (150, 150, 150), (50, 230, 420, 420), 0, 1.57079632679, 1)
+                for px, py, hit in state['points']:
+                    pygame.draw.circle(screen, (80, 220, 130) if hit else (230, 100, 90),
+                                       (int(260 + px * 210), int(440 - py * 210)), 2)
             for i, value in enumerate(state.get('values', [])[-24:]):
                 x, y = 35 + (i % 6) * 125, 245 + (i // 6) * 43
                 label = str(value)
