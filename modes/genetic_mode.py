@@ -1,0 +1,63 @@
+import random
+import pygame
+from ui import Button
+from genetic.mutation import mutation
+
+ALGORITHMS = {'Mutacion': mutation}
+
+
+def run_genetic_mode(screen):
+    clock = pygame.time.Clock()
+    font = pygame.font.SysFont('consolas', 20)
+    small = pygame.font.SysFont('consolas', 15)
+    names = list(ALGORITHMS)
+    index = 0
+    parents = [[random.randrange(2) for _ in range(12)] for _ in range(2)]
+    steps, position, seed = [], -1, 7
+    buttons = {'back': Button((20, 20, 120, 40), 'Volver'),
+               'kind': Button((170, 90, 245, 40), names[0]),
+               'new': Button((440, 90, 165, 40), 'Nuevos genes'),
+               'run': Button((620, 90, 140, 40), 'Ejecutar'),
+               'prev': Button((200, 520, 160, 40), '<- Paso'),
+               'next': Button((440, 520, 160, 40), 'Paso ->')}
+    while True:
+        clock.tick(60)
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                raise SystemExit
+            if event.type != pygame.MOUSEBUTTONDOWN:
+                continue
+            if buttons['back'].clicked(event.pos):
+                return
+            if buttons['kind'].clicked(event.pos):
+                index = (index + 1) % len(names)
+                buttons['kind'].text = names[index]
+                steps, position = [], -1
+            if buttons['new'].clicked(event.pos):
+                parents = [[random.randrange(2) for _ in range(12)] for _ in range(2)]
+                seed += 1
+                steps, position = [], -1
+            if buttons['run'].clicked(event.pos):
+                steps = list(ALGORITHMS[names[index]](parents[0], parents[1], seed))
+                position = 0
+            if buttons['prev'].clicked(event.pos) and position > 0:
+                position -= 1
+            if buttons['next'].clicked(event.pos) and position + 1 < len(steps):
+                position += 1
+        screen.fill((20, 20, 20))
+        screen.blit(font.render('Algoritmos geneticos', True, (255, 255, 255)), (260, 25))
+        state = steps[position] if position >= 0 else None
+        for row, label, genome in [(0, 'Progenitor A', parents[0]), (1, 'Progenitor B', parents[1]),
+                                    (2, 'Resultado', state['child'] if state else [])]:
+            y = 175 + row * 75
+            screen.blit(small.render(label, True, (220, 220, 220)), (25, y + 10))
+            for i, value in enumerate(genome):
+                color = (220, 120, 70) if row == 2 and state and state['focus'] == i else (60, 110, 150)
+                pygame.draw.rect(screen, color, (180 + i * 45, y, 39, 38), border_radius=4)
+                screen.blit(font.render(str(value), True, (255, 255, 255)), (193 + i * 45, y + 8))
+        if state:
+            screen.blit(small.render(state['message'], True, (220, 220, 220)), (180, 445))
+        for button in buttons.values():
+            button.draw(screen, small, pygame.mouse.get_pos())
+        pygame.display.flip()
