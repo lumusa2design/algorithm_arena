@@ -1,5 +1,6 @@
 import unittest
 from genetic.mutation import mutation
+from genetic.one_point_crossover import one_point_crossover
 
 
 class MutationTest(unittest.TestCase):
@@ -9,3 +10,13 @@ class MutationTest(unittest.TestCase):
         self.assertEqual(len(result), 4)
         self.assertEqual(parent, [0, 1, 1, 0])
         self.assertEqual(result, list(mutation(parent, [], seed=7))[-1]['child'])
+
+
+class OnePointTest(unittest.TestCase):
+    def test_crossover(self):
+        child = list(one_point_crossover([0]*12, [1]*12, seed=7))[-1]['child']
+        self.assertIn(0, child)
+        self.assertIn(1, child)
+        self.assertEqual(child, sorted(child))
+        with self.assertRaises(ValueError):
+            list(one_point_crossover([0], [1, 0]))
