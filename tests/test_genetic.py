@@ -1,6 +1,7 @@
 import unittest
 from genetic.mutation import mutation
 from genetic.one_point_crossover import one_point_crossover
+from genetic.two_point_crossover import two_point_crossover
 
 
 class MutationTest(unittest.TestCase):
@@ -20,3 +21,13 @@ class OnePointTest(unittest.TestCase):
         self.assertEqual(child, sorted(child))
         with self.assertRaises(ValueError):
             list(one_point_crossover([0], [1, 0]))
+
+
+class TwoPointTest(unittest.TestCase):
+    def test_middle_segment(self):
+        child = list(two_point_crossover([0]*12, [1]*12, seed=7))[-1]['child']
+        self.assertEqual(child[0], 0)
+        self.assertEqual(child[-1], 0)
+        self.assertIn(1, child)
+        with self.assertRaises(ValueError):
+            list(two_point_crossover([0], [1, 0]))
