@@ -2,6 +2,7 @@ import unittest
 from genetic.mutation import mutation
 from genetic.one_point_crossover import one_point_crossover
 from genetic.two_point_crossover import two_point_crossover
+from genetic.uniform_crossover import uniform_crossover
 
 
 class MutationTest(unittest.TestCase):
@@ -31,3 +32,13 @@ class TwoPointTest(unittest.TestCase):
         self.assertIn(1, child)
         with self.assertRaises(ValueError):
             list(two_point_crossover([0], [1, 0]))
+
+
+class UniformTest(unittest.TestCase):
+    def test_seed_and_input(self):
+        parent = [0]*12
+        child = list(uniform_crossover(parent, [1]*12, seed=7))[-1]['child']
+        self.assertIn(0, child)
+        self.assertIn(1, child)
+        self.assertEqual(parent, [0]*12)
+        self.assertEqual(child, list(uniform_crossover(parent, [1]*12, seed=7))[-1]['child'])
