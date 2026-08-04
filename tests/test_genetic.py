@@ -3,6 +3,7 @@ from genetic.mutation import mutation
 from genetic.one_point_crossover import one_point_crossover
 from genetic.two_point_crossover import two_point_crossover
 from genetic.uniform_crossover import uniform_crossover
+from genetic.tournament_selection import tournament_selection
 
 
 class MutationTest(unittest.TestCase):
@@ -42,3 +43,8 @@ class UniformTest(unittest.TestCase):
         self.assertIn(1, child)
         self.assertEqual(parent, [0]*12)
         self.assertEqual(child, list(uniform_crossover(parent, [1]*12, seed=7))[-1]['child'])
+
+
+class TournamentTest(unittest.TestCase):
+    def test_selects_fittest(self):
+        self.assertEqual(list(tournament_selection([1, 0, 0], [1, 1, 0]))[-1]['child'], [1, 1, 0])

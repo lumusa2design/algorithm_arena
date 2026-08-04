@@ -5,8 +5,9 @@ from genetic.mutation import mutation
 from genetic.one_point_crossover import one_point_crossover
 from genetic.two_point_crossover import two_point_crossover
 from genetic.uniform_crossover import uniform_crossover
+from genetic.tournament_selection import tournament_selection
 
-ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover}
+ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover, 'Seleccion torneo': tournament_selection}
 
 
 def run_genetic_mode(screen):
