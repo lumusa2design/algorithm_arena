@@ -4,6 +4,7 @@ from genetic.one_point_crossover import one_point_crossover
 from genetic.two_point_crossover import two_point_crossover
 from genetic.uniform_crossover import uniform_crossover
 from genetic.tournament_selection import tournament_selection
+from genetic.roulette_selection import roulette_selection
 
 
 class MutationTest(unittest.TestCase):
@@ -48,3 +49,10 @@ class UniformTest(unittest.TestCase):
 class TournamentTest(unittest.TestCase):
     def test_selects_fittest(self):
         self.assertEqual(list(tournament_selection([1, 0, 0], [1, 1, 0]))[-1]['child'], [1, 1, 0])
+
+
+class RouletteTest(unittest.TestCase):
+    def test_zero_weight_and_determinism(self):
+        self.assertEqual(list(roulette_selection([1, 1], [0, 0]))[-1]['child'], [1, 1])
+        self.assertEqual(list(roulette_selection([0, 0], [1, 1]))[-1]['child'], [1, 1])
+        self.assertEqual(list(roulette_selection([0], [0], 4)), list(roulette_selection([0], [0], 4)))
