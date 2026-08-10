@@ -21,6 +21,7 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
 
     dist = {}
     prev = {}
+    matrix = {}
     container = []
     active_edge = None
     shortest_path = []
@@ -68,6 +69,7 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
                         seen = data.get("seen", seen)
                         dist = data.get("dist", dist)
                         prev = data.get("prev", prev)
+                        matrix = data.get("matrix", matrix)
 
                         if "queue" in data:
                             container = data["queue"]
@@ -105,6 +107,9 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
                             explanation = "Ciclo negativo alcanzable: no hay camino minimo definido"
                         if data["action"] == "complete":
                             explanation = f"{algo}: distancias calculadas"
+                        if data["action"] == "matrix":
+                            i, j, k = data['cell']
+                            explanation = f"Floyd-Warshall: mejora distancia {i} -> {j} usando {k}"
                         if data["action"] == "path":
                             shortest_path = data["path"]
                             explanation = "Camino encontrado: " + " -> ".join(map(str, shortest_path))
@@ -114,10 +119,10 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
                     except StopIteration:
                         if negative_cycle:
                             explanation = "Ciclo negativo alcanzable: no hay camino minimo definido"
-                        elif algo in ("Dijkstra", "Bellman-Ford", "A*") and target is not None and dist.get(target, float("inf")) == float("inf"):
+                        elif algo in ("Dijkstra", "Bellman-Ford", "A*", "Floyd-Warshall") and target is not None and dist.get(target, float("inf")) == float("inf"):
                             shortest_path = []
                             explanation = "Destino no alcanzable desde el nodo de inicio"
-                        elif algo in ("Dijkstra", "Bellman-Ford", "A*") and prev and target is not None:
+                        elif algo in ("Dijkstra", "Bellman-Ford", "A*", "Floyd-Warshall") and prev and target is not None:
                             shortest_path = []
                             cur = target
                             while cur is not None:
@@ -200,7 +205,7 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
             lbl = font.render(str(n), True, (0, 0, 0))
             screen.blit(lbl, lbl.get_rect(center=(x, y)))
 
-            if algo in ("Dijkstra", "Bellman-Ford", "A*") and n in dist:
+            if algo in ("Dijkstra", "Bellman-Ford", "A*", "Floyd-Warshall") and n in dist:
                 d = dist[n]
                 txt = "∞" if d == float("inf") else str(d)
                 screen.blit(
@@ -212,6 +217,17 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
         pygame.draw.line(screen, (80, 80, 80), (600, 0), (600, 600), 2)
 
         y = 20
+        if algo == "Floyd-Warshall" and matrix:
+            nodes = list(matrix)[:5]
+            screen.blit(small.render("Matriz (hasta 5 nodos)", True, (255, 255, 255)), (610, y))
+            y += 20
+            screen.blit(small.render("    " + " ".join(str(n) for n in nodes), True, (220, 220, 220)), (610, y))
+            y += 17
+            for u in nodes:
+                row = ["inf" if matrix[u][v] == float('inf') else str(matrix[u][v]) for v in nodes]
+                screen.blit(small.render(str(u) + ": " + " ".join(row), True, (220, 220, 220)), (610, y))
+                y += 17
+            y += 8
         screen.blit(font.render("Estructura", True, (255, 255, 255)), (610, y))
         y += 30
         for item in container:

@@ -11,6 +11,7 @@ from graphs.dijkstra import dijkstra
 from graphs.bellman_ford import bellman_ford
 from graphs.bidirectional_search import bidirectional_search
 from graphs.a_star import a_star
+from graphs.floyd_warshall import floyd_warshall
 from modes.graph_visualizer import run_graph_visualization
 
 NODE_RADIUS = 20
@@ -55,7 +56,8 @@ def run_graph_editor(screen):
         ("Dijkstra", dijkstra),
         ("Bellman-Ford", bellman_ford),
         ("Bidireccional", bidirectional_search),
-        ("A*", a_star)
+        ("A*", a_star),
+        ("Floyd-Warshall", floyd_warshall)
     ]
     algo_index = 0
 
