@@ -8,8 +8,9 @@ from text_algorithms.caesar import caesar
 from text_algorithms.vigenere import vigenere
 from text_algorithms.levenshtein import levenshtein
 from text_algorithms.anagram import anagram
+from text_algorithms.huffman import huffman
 
-ALGORITHMS = {'KMP': kmp, 'Rabin-Karp': rabin_karp, 'Boyer-Moore': boyer_moore, 'ROT13': rot13, 'Cesar': caesar, 'Vigenere': vigenere, 'Levenshtein': levenshtein, 'Anagramas': anagram}
+ALGORITHMS = {'KMP': kmp, 'Rabin-Karp': rabin_karp, 'Boyer-Moore': boyer_moore, 'ROT13': rot13, 'Cesar': caesar, 'Vigenere': vigenere, 'Levenshtein': levenshtein, 'Anagramas': anagram, 'Huffman': huffman}
 
 
 def run_text_mode(screen):
@@ -71,7 +72,9 @@ def run_text_mode(screen):
             screen.blit(small.render(char, True, (255, 255, 255)), (34 + cell*i, 301))
         if state:
             if 'output' in state:
-                screen.blit(small.render('Resultado: ' + state['output'], True, (100, 240, 150)), (30, 338))
+                output = 'Resultado: ' + state['output']
+                for row in range(min(3, (len(output) + 69) // 70)):
+                    screen.blit(small.render(output[row * 70:(row + 1) * 70], True, (100, 240, 150)), (30, 338 + row * 18))
             else:
                 for j, char in enumerate(fields['pattern']):
                     x = 30 + cell * (state['offset'] + j)
