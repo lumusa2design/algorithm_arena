@@ -5,6 +5,7 @@ from structures.linked_list import LinkedList
 from structures.double_linked_list import DoubleLinkedList
 from structures.heap import Heap
 from structures.binary_tree import BinaryTree
+from structures.hash_table import HashTable
 
 
 class StackTest(unittest.TestCase):
@@ -78,3 +79,16 @@ class BinaryTreeTest(unittest.TestCase):
         self.assertEqual([tree.pop() for _ in range(5)], [1, 2, 2, 5, 8])
         with self.assertRaises(IndexError):
             tree.pop()
+
+
+class HashTableTest(unittest.TestCase):
+    def test_collisions_duplicates_and_removal(self):
+        table = HashTable()
+        for value in (1, 8, 1):
+            table.push(value)
+        self.assertEqual(table.buckets[1], [1, 8])
+        self.assertEqual(table.pop(), 1)
+        self.assertEqual(table.snapshot(), (8,))
+        self.assertEqual(table.pop(), 8)
+        with self.assertRaises(IndexError):
+            table.pop()

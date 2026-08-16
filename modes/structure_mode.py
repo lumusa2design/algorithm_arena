@@ -8,9 +8,11 @@ from structures.linked_list import LinkedList
 from structures.double_linked_list import DoubleLinkedList
 from structures.heap import Heap
 from structures.binary_tree import BinaryTree
+from structures.hash_table import HashTable
 
 STRUCTURES = {'Pila (LIFO)': Stack, 'Cola (FIFO)': Queue, 'Lista enlazada': LinkedList,
-              'Lista doble': DoubleLinkedList, 'Monticulo minimo': Heap, 'Arbol binario': BinaryTree}
+              'Lista doble': DoubleLinkedList, 'Monticulo minimo': Heap, 'Arbol binario': BinaryTree,
+              'Tabla hash': HashTable}
 
 
 def run_structure_mode(screen):
@@ -60,6 +62,12 @@ def run_structure_mode(screen):
         screen.blit(font.render('Estructuras de datos', True, (255, 255, 255)), (260, 25))
         screen.blit(small.render(message, True, (220, 220, 220)), (120, 430))
         values = structure.snapshot()
+        if isinstance(structure, HashTable):
+            for bucket, items in enumerate(structure.buckets):
+                y = 165 + bucket * 31
+                pygame.draw.rect(screen, (65, 110, 150), (100, y, 80, 27), border_radius=4)
+                screen.blit(small.render(str(bucket), True, (255, 255, 255)), (135, y + 5))
+                screen.blit(small.render(' -> '.join(map(str, items)) or '(vacio)', True, (220, 220, 220)), (200, y + 5))
         if isinstance(structure, BinaryTree):
             nodes = structure.nodes()
             max_depth = max((len(path) for path, _ in nodes), default=0)
@@ -88,7 +96,7 @@ def run_structure_mode(screen):
             for i in range(1, len(values)):
                 pygame.draw.line(screen, (140, 140, 140), tree_position((i - 1) // 2), tree_position(i), 2)
         for i, value in enumerate(values):
-            if isinstance(structure, BinaryTree):
+            if isinstance(structure, (BinaryTree, HashTable)):
                 continue
             if isinstance(structure, Heap):
                 x, y = tree_position(i)
@@ -107,9 +115,10 @@ def run_structure_mode(screen):
                        'Cola: se extrae el primer elemento' if isinstance(structure, Queue) else
                        'Monticulo: cada padre es menor o igual que sus hijos' if isinstance(structure, Heap) else
                        'Arbol: menores a la izquierda; se extrae el minimo' if isinstance(structure, BinaryTree) else
+                       'Tabla hash: cubeta = clave mod 7; colisiones encadenadas' if isinstance(structure, HashTable) else
                        'Lista doble: enlaces en ambos sentidos' if isinstance(structure, DoubleLinkedList) else
                        'Lista: cada nodo apunta al siguiente')
-        screen.blit(small.render(description, True, (190, 190, 190)), (100, 370))
+        screen.blit(small.render(description, True, (190, 190, 190)), (100, 400))
         for button in buttons.values():
             button.draw(screen, small, pygame.mouse.get_pos())
         pygame.display.flip()
