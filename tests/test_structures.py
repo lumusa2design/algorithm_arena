@@ -6,6 +6,7 @@ from structures.double_linked_list import DoubleLinkedList
 from structures.heap import Heap
 from structures.binary_tree import BinaryTree
 from structures.hash_table import HashTable
+from structures.fenwick import Fenwick
 
 
 class StackTest(unittest.TestCase):
@@ -92,3 +93,15 @@ class HashTableTest(unittest.TestCase):
         self.assertEqual(table.pop(), 8)
         with self.assertRaises(IndexError):
             table.pop()
+
+
+class FenwickTest(unittest.TestCase):
+    def test_prefixes_after_updates(self):
+        tree = Fenwick()
+        for value in (3, 5, 2, 7):
+            tree.push(value)
+        self.assertEqual([tree.prefix_sum(i) for i in range(5)], [0, 3, 8, 10, 17])
+        self.assertEqual(tree.pop(), 7)
+        self.assertEqual(tree.prefix_sum(3), 10)
+        with self.assertRaises(IndexError):
+            tree.prefix_sum(4)
