@@ -10,10 +10,11 @@ from structures.heap import Heap
 from structures.binary_tree import BinaryTree
 from structures.hash_table import HashTable
 from structures.fenwick import Fenwick
+from structures.segment_tree import SegmentTree
 
 STRUCTURES = {'Pila (LIFO)': Stack, 'Cola (FIFO)': Queue, 'Lista enlazada': LinkedList,
               'Lista doble': DoubleLinkedList, 'Monticulo minimo': Heap, 'Arbol binario': BinaryTree,
-              'Tabla hash': HashTable, 'Arbol Fenwick': Fenwick}
+              'Tabla hash': HashTable, 'Arbol Fenwick': Fenwick, 'Arbol de segmentos': SegmentTree}
 
 
 def run_structure_mode(screen):
@@ -73,6 +74,10 @@ def run_structure_mode(screen):
             screen.blit(small.render('Valores: ' + str(structure.values), True, (220, 220, 220)), (80, 190))
             screen.blit(small.render('Indice Fenwick: ' + str(structure.tree[1:]), True, (100, 220, 170)), (80, 240))
             screen.blit(small.render('Suma de todos los elementos: ' + str(structure.prefix_sum(len(structure.values))), True, (220, 220, 220)), (80, 290))
+        if isinstance(structure, SegmentTree):
+            screen.blit(small.render('Valores: ' + str(structure.values), True, (220, 220, 220)), (80, 190))
+            screen.blit(small.render('Nodos internos: ' + str(structure.tree[1:structure.size]), True, (100, 220, 170)), (80, 240))
+            screen.blit(small.render('Suma total: ' + str(structure.query(0, len(structure.values))), True, (220, 220, 220)), (80, 290))
         if isinstance(structure, BinaryTree):
             nodes = structure.nodes()
             max_depth = max((len(path) for path, _ in nodes), default=0)
@@ -101,7 +106,7 @@ def run_structure_mode(screen):
             for i in range(1, len(values)):
                 pygame.draw.line(screen, (140, 140, 140), tree_position((i - 1) // 2), tree_position(i), 2)
         for i, value in enumerate(values):
-            if isinstance(structure, (BinaryTree, HashTable, Fenwick)):
+            if isinstance(structure, (BinaryTree, HashTable, Fenwick, SegmentTree)):
                 continue
             if isinstance(structure, Heap):
                 x, y = tree_position(i)
@@ -122,6 +127,7 @@ def run_structure_mode(screen):
                        'Arbol: menores a la izquierda; se extrae el minimo' if isinstance(structure, BinaryTree) else
                        'Tabla hash: cubeta = clave mod 7; colisiones encadenadas' if isinstance(structure, HashTable) else
                        'Fenwick: cada celda almacena una suma parcial' if isinstance(structure, Fenwick) else
+                       'Segmentos: cada nodo suma un intervalo' if isinstance(structure, SegmentTree) else
                        'Lista doble: enlaces en ambos sentidos' if isinstance(structure, DoubleLinkedList) else
                        'Lista: cada nodo apunta al siguiente')
         screen.blit(small.render(description, True, (190, 190, 190)), (100, 400))

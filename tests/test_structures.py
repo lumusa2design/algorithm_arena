@@ -7,6 +7,7 @@ from structures.heap import Heap
 from structures.binary_tree import BinaryTree
 from structures.hash_table import HashTable
 from structures.fenwick import Fenwick
+from structures.segment_tree import SegmentTree
 
 
 class StackTest(unittest.TestCase):
@@ -105,3 +106,17 @@ class FenwickTest(unittest.TestCase):
         self.assertEqual(tree.prefix_sum(3), 10)
         with self.assertRaises(IndexError):
             tree.prefix_sum(4)
+
+
+class SegmentTreeTest(unittest.TestCase):
+    def test_ranges_and_updates(self):
+        tree = SegmentTree()
+        for value in (3, 5, 2, 7):
+            tree.push(value)
+        self.assertEqual(tree.query(1, 3), 7)
+        self.assertEqual(tree.query(0, 4), 17)
+        self.assertEqual(tree.query(2, 2), 0)
+        self.assertEqual(tree.pop(), 7)
+        self.assertEqual(tree.query(0, 3), 10)
+        with self.assertRaises(IndexError):
+            tree.query(0, 4)
