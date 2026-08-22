@@ -8,6 +8,7 @@ from structures.binary_tree import BinaryTree
 from structures.hash_table import HashTable
 from structures.fenwick import Fenwick
 from structures.segment_tree import SegmentTree
+from structures.avl_tree import AVLTree
 
 
 class StackTest(unittest.TestCase):
@@ -120,3 +121,21 @@ class SegmentTreeTest(unittest.TestCase):
         self.assertEqual(tree.query(0, 3), 10)
         with self.assertRaises(IndexError):
             tree.query(0, 4)
+
+
+class AVLTreeTest(unittest.TestCase):
+    def test_balance_after_insertions_and_removals(self):
+        tree = AVLTree()
+        def check(node):
+            if not node:
+                return 0
+            left, right = check(node.left), check(node.right)
+            self.assertLessEqual(abs(left - right), 1)
+            self.assertEqual(node.height, 1 + max(left, right))
+            return node.height
+        for i in range(20):
+            tree.push(i)
+            check(tree.root)
+        for i in range(20):
+            self.assertEqual(tree.pop(), i)
+            check(tree.root)

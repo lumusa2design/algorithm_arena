@@ -11,10 +11,12 @@ from structures.binary_tree import BinaryTree
 from structures.hash_table import HashTable
 from structures.fenwick import Fenwick
 from structures.segment_tree import SegmentTree
+from structures.avl_tree import AVLTree
 
 STRUCTURES = {'Pila (LIFO)': Stack, 'Cola (FIFO)': Queue, 'Lista enlazada': LinkedList,
               'Lista doble': DoubleLinkedList, 'Monticulo minimo': Heap, 'Arbol binario': BinaryTree,
-              'Tabla hash': HashTable, 'Arbol Fenwick': Fenwick, 'Arbol de segmentos': SegmentTree}
+              'Tabla hash': HashTable, 'Arbol Fenwick': Fenwick, 'Arbol de segmentos': SegmentTree,
+              'Arbol AVL': AVLTree}
 
 
 def run_structure_mode(screen):
@@ -124,6 +126,7 @@ def run_structure_mode(screen):
         description = ('Pila: se extrae el ultimo elemento' if isinstance(structure, Stack) else
                        'Cola: se extrae el primer elemento' if isinstance(structure, Queue) else
                        'Monticulo: cada padre es menor o igual que sus hijos' if isinstance(structure, Heap) else
+                       'AVL: equilibrado tras cada insercion o extraccion' if isinstance(structure, AVLTree) else
                        'Arbol: menores a la izquierda; se extrae el minimo' if isinstance(structure, BinaryTree) else
                        'Tabla hash: cubeta = clave mod 7; colisiones encadenadas' if isinstance(structure, HashTable) else
                        'Fenwick: cada celda almacena una suma parcial' if isinstance(structure, Fenwick) else
