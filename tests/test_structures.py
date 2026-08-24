@@ -9,6 +9,7 @@ from structures.hash_table import HashTable
 from structures.fenwick import Fenwick
 from structures.segment_tree import SegmentTree
 from structures.avl_tree import AVLTree
+from structures.disjoint_set import DisjointSet
 
 
 class StackTest(unittest.TestCase):
@@ -139,3 +140,17 @@ class AVLTreeTest(unittest.TestCase):
         for i in range(20):
             self.assertEqual(tree.pop(), i)
             check(tree.root)
+
+
+class DisjointSetTest(unittest.TestCase):
+    def test_union_and_find(self):
+        sets = DisjointSet()
+        for value in (1, 2, 3):
+            sets.push(value)
+        self.assertTrue(sets.union(1, 2))
+        self.assertEqual(sets.find(1), sets.find(2))
+        self.assertFalse(sets.union(1, 2))
+        sets.pop()
+        self.assertEqual(sets.find(1), sets.find(3))
+        with self.assertRaises(IndexError):
+            sets.pop()

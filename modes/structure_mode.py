@@ -12,11 +12,12 @@ from structures.hash_table import HashTable
 from structures.fenwick import Fenwick
 from structures.segment_tree import SegmentTree
 from structures.avl_tree import AVLTree
+from structures.disjoint_set import DisjointSet
 
 STRUCTURES = {'Pila (LIFO)': Stack, 'Cola (FIFO)': Queue, 'Lista enlazada': LinkedList,
               'Lista doble': DoubleLinkedList, 'Monticulo minimo': Heap, 'Arbol binario': BinaryTree,
               'Tabla hash': HashTable, 'Arbol Fenwick': Fenwick, 'Arbol de segmentos': SegmentTree,
-              'Arbol AVL': AVLTree}
+              'Arbol AVL': AVLTree, 'Conjuntos disjuntos': DisjointSet}
 
 
 def run_structure_mode(screen):
@@ -46,6 +47,7 @@ def run_structure_mode(screen):
                 index = (index + 1) % len(names)
                 structure = STRUCTURES[names[index]]()
                 buttons['kind'].text = names[index]
+                buttons['pop'].text = 'Unir conjuntos' if isinstance(structure, DisjointSet) else 'Extraer'
                 message = 'Estructura reiniciada'
             if buttons['push'].clicked(event.pos):
                 if len(structure.snapshot()) >= 12:
@@ -56,9 +58,10 @@ def run_structure_mode(screen):
                     message = f'Insertado: {value}'
             if buttons['pop'].clicked(event.pos):
                 try:
-                    message = f'Extraido: {structure.pop()}'
+                    result = structure.pop()
+                    message = f'Unidos: {result}' if isinstance(structure, DisjointSet) else f'Extraido: {result}'
                 except IndexError:
-                    message = 'La estructura esta vacia'
+                    message = 'Se necesitan dos conjuntos' if isinstance(structure, DisjointSet) else 'La estructura esta vacia'
             if buttons['clear'].clicked(event.pos):
                 structure = STRUCTURES[names[index]]()
                 message = 'Estructura reiniciada'
@@ -121,6 +124,8 @@ def run_structure_mode(screen):
             label = font.render(str(value), True, (255, 255, 255))
             screen.blit(label, label.get_rect(center=(x + 42, y + 27)))
             screen.blit(small.render(str(i), True, (190, 190, 190)), (x + 35, y + 60))
+            if isinstance(structure, DisjointSet):
+                screen.blit(small.render('raiz ' + str(structure.find(value)), True, (200, 220, 160)), (x + 5, y + 75))
             if isinstance(structure, (LinkedList, DoubleLinkedList)) and i + 1 < len(values) and i % 6 != 5:
                 screen.blit(small.render('<->' if isinstance(structure, DoubleLinkedList) else '->', True, (220, 220, 220)), (x + 85, y + 17))
         description = ('Pila: se extrae el ultimo elemento' if isinstance(structure, Stack) else
@@ -131,6 +136,7 @@ def run_structure_mode(screen):
                        'Tabla hash: cubeta = clave mod 7; colisiones encadenadas' if isinstance(structure, HashTable) else
                        'Fenwick: cada celda almacena una suma parcial' if isinstance(structure, Fenwick) else
                        'Segmentos: cada nodo suma un intervalo' if isinstance(structure, SegmentTree) else
+                       'Union-find: une dos raices y comprime caminos' if isinstance(structure, DisjointSet) else
                        'Lista doble: enlaces en ambos sentidos' if isinstance(structure, DoubleLinkedList) else
                        'Lista: cada nodo apunta al siguiente')
         screen.blit(small.render(description, True, (190, 190, 190)), (100, 400))
