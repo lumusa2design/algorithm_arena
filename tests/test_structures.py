@@ -10,6 +10,7 @@ from structures.fenwick import Fenwick
 from structures.segment_tree import SegmentTree
 from structures.avl_tree import AVLTree
 from structures.disjoint_set import DisjointSet
+from structures.matrix import Matrix
 
 
 class StackTest(unittest.TestCase):
@@ -154,3 +155,16 @@ class DisjointSetTest(unittest.TestCase):
         self.assertEqual(sets.find(1), sets.find(3))
         with self.assertRaises(IndexError):
             sets.pop()
+
+
+class MatrixTest(unittest.TestCase):
+    def test_cells_and_removal(self):
+        matrix = Matrix()
+        for value in (1, 2, 3, 4):
+            matrix.push(value)
+        self.assertEqual(matrix.get(1, 0), 4)
+        self.assertEqual(matrix.pop(), 4)
+        with self.assertRaises(IndexError):
+            matrix.get(1, 0)
+        with self.assertRaises(IndexError):
+            matrix.get(-1, 0)
