@@ -6,6 +6,7 @@ from numeric.min_number import min_number
 from numeric.mean import mean
 from numeric.friendly_numbers import friendly_numbers
 from numeric.monte_carlo import monte_carlo
+from numeric.knapsack import knapsack
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -15,7 +16,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -87,6 +88,8 @@ def run_numeric_mode(screen):
             screen.blit(small.render(state.get('message', '')[:90], True, (230, 230, 230)), (35, 450))
             if names[index] in ('Maximo de lista', 'Minimo de lista', 'Media de lista'):
                 screen.blit(small.render('n: elementos | m: semilla de la lista', True, (190, 190, 190)), (35, 220))
+            if names[index] in ('Mochila 0/1', 'Mochila fraccionaria'):
+                screen.blit(small.render('n: capacidad | m: semilla | objetos: peso/valor', True, (190, 190, 190)), (35, 220))
             screen.blit(small.render(f'Paso {position + 1} de {len(steps)}', True, (200, 200, 200)), (35, 478))
         for button in buttons.values():
             button.draw(screen, small, pygame.mouse.get_pos())
