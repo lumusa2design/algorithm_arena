@@ -235,3 +235,14 @@ class DifferentialTests(unittest.TestCase):
                 self.assertEqual(status, 'found' if target in values else 'not_found')
                 if status == 'found':
                     self.assertEqual(values[index], target)
+
+    def test_search_exponential_search(self):
+        algorithm = getattr(importlib.import_module('search.exponential_search'), 'exponential_search')
+        rng = random.Random(2026)
+        for length in range(16):
+            values = sorted(rng.randint(-8, 8) for _ in range(length))
+            for target in range(-10, 11):
+                index, _, _, status = list(algorithm(values, target))[-1]
+                self.assertEqual(status, 'found' if target in values else 'not_found')
+                if status == 'found':
+                    self.assertEqual(values[index], target)
