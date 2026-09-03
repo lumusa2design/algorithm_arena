@@ -8,6 +8,7 @@ from numeric.friendly_numbers import friendly_numbers
 from numeric.monte_carlo import monte_carlo
 from numeric.knapsack import knapsack
 from numeric.fractional_knapsack import fractional_knapsack
+from numeric.modular_exponentiation import modular_exponentiation
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -17,7 +18,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -26,9 +27,9 @@ def run_numeric_mode(screen):
     small = pygame.font.SysFont('consolas', 15)
     names = list(ALGORITHMS)
     index = 0
-    numbers, active = ['10', '4'], 0
+    numbers, active = ['10', '4', '13'], 0
     steps, position = [], -1
-    fields = [pygame.Rect(190, 155, 110, 40), pygame.Rect(470, 155, 110, 40)]
+    fields = [pygame.Rect(130, 155, 130, 40), pygame.Rect(330, 155, 130, 40), pygame.Rect(530, 155, 130, 40)]
     buttons = {'back': Button((20, 20, 120, 40), 'Volver'),
                'kind': Button((200, 80, 250, 40), names[0]),
                'run': Button((500, 80, 150, 40), 'Calcular'),
@@ -58,9 +59,10 @@ def run_numeric_mode(screen):
                     steps, position = [], -1
                 if buttons['run'].clicked(event.pos) and all(numbers):
                     limit = 999 if names[index] in ('Numeros amigos', 'Monte Carlo (pi)') else 40
-                    n, other = (min(limit, int(value)) for value in numbers)
-                    numbers = [str(n), str(other)]
-                    steps = list(ALGORITHMS[names[index]](n, other))
+                    n, other, modulus = (min(limit, int(value)) for value in numbers)
+                    numbers = [str(n), str(other), str(modulus)]
+                    arguments = (n, other, modulus) if names[index] == 'Exponenciacion modular' else (n, other)
+                    steps = list(ALGORITHMS[names[index]](*arguments))
                     position = 0
                 if buttons['prev'].clicked(event.pos) and position > 0:
                     position -= 1
@@ -70,7 +72,7 @@ def run_numeric_mode(screen):
         screen.blit(font.render('Algoritmos numericos', True, (255, 255, 255)), (260, 25))
         for i, rect in enumerate(fields):
             pygame.draw.rect(screen, (90, 150, 200) if active == i else (80, 80, 80), rect, 2)
-            screen.blit(font.render(('n = ' if i == 0 else 'm = ') + numbers[i], True, (255, 255, 255)), (rect.x + 6, rect.y + 8))
+            screen.blit(font.render(('n = ', 'm = ', 'p = ')[i] + numbers[i], True, (255, 255, 255)), (rect.x + 6, rect.y + 8))
         if position >= 0:
             state = steps[position]
             if 'points' in state:
