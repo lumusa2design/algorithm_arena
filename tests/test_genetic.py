@@ -5,6 +5,7 @@ from genetic.two_point_crossover import two_point_crossover
 from genetic.uniform_crossover import uniform_crossover
 from genetic.tournament_selection import tournament_selection
 from genetic.roulette_selection import roulette_selection
+from genetic.elitism import elitism
 
 
 class MutationTest(unittest.TestCase):
@@ -56,3 +57,11 @@ class RouletteTest(unittest.TestCase):
         self.assertEqual(list(roulette_selection([1, 1], [0, 0]))[-1]['child'], [1, 1])
         self.assertEqual(list(roulette_selection([0, 0], [1, 1]))[-1]['child'], [1, 1])
         self.assertEqual(list(roulette_selection([0], [0], 4)), list(roulette_selection([0], [0], 4)))
+
+
+class ElitismTest(unittest.TestCase):
+    def test_best_is_copied(self):
+        a, b = [0, 0], [1, 0]
+        winner = list(elitism(a, b))[-1]['child']
+        self.assertEqual(winner, b)
+        self.assertIsNot(winner, b)
