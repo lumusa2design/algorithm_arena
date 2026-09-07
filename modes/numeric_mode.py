@@ -9,6 +9,7 @@ from numeric.monte_carlo import monte_carlo
 from numeric.knapsack import knapsack
 from numeric.fractional_knapsack import fractional_knapsack
 from numeric.modular_exponentiation import modular_exponentiation
+from numeric.greedy_change import greedy_change
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -18,7 +19,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -58,7 +59,7 @@ def run_numeric_mode(screen):
                     buttons['kind'].text = names[index]
                     steps, position = [], -1
                 if buttons['run'].clicked(event.pos) and all(numbers):
-                    limit = 999 if names[index] in ('Numeros amigos', 'Monte Carlo (pi)') else 40
+                    limit = 999 if names[index] in ('Numeros amigos', 'Monte Carlo (pi)', 'Cambio voraz') else 40
                     n, other, modulus = (min(limit, int(value)) for value in numbers)
                     numbers = [str(n), str(other), str(modulus)]
                     arguments = (n, other, modulus) if names[index] == 'Exponenciacion modular' else (n, other)
@@ -93,6 +94,8 @@ def run_numeric_mode(screen):
                 screen.blit(small.render('n: elementos | m: semilla de la lista', True, (190, 190, 190)), (35, 220))
             if names[index] in ('Mochila 0/1', 'Mochila fraccionaria'):
                 screen.blit(small.render('n: capacidad | m: semilla | objetos: peso/valor', True, (190, 190, 190)), (35, 220))
+            if names[index] == 'Cambio voraz':
+                screen.blit(small.render('n: importe en centimos', True, (190, 190, 190)), (35, 220))
             screen.blit(small.render(f'Paso {position + 1} de {len(steps)}', True, (200, 200, 200)), (35, 478))
         for button in buttons.values():
             button.draw(screen, small, pygame.mouse.get_pos())
