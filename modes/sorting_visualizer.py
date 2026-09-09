@@ -22,6 +22,7 @@ from sorting.bitonic_sort import bitonic_sort
 from sorting.cycle_sort import cycle_sort
 from sorting.bogo_sort import bogo_sort
 from sorting.stalin_sort import stalin_sort
+from sorting.bead_sort import bead_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -48,6 +49,7 @@ ALGO_MAP = {
     "Cycle Sort": cycle_sort,
     "Bogo Sort": bogo_sort,
     "Stalin Sort": stalin_sort,
+    "Bead Sort": bead_sort,
 }
 
 
@@ -100,7 +102,7 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
             action = events[i]
             highlight = None if action is None else {
                 "indices": (action[1], action[2]),
-                "color": {"compare": (255, 90, 90), "pivot": (255, 90, 90), "held_compare": (255, 90, 90), "remove": (255, 140, 50), "swap": (90, 255, 140),
+                "color": {"compare": (255, 90, 90), "pivot": (255, 90, 90), "held_compare": (255, 90, 90), "remove": (255, 140, 50), "bead": (240, 190, 80), "swap": (90, 255, 140),
                           "write": (90, 180, 255), "count": (240, 190, 80),
                           "bucket": (240, 190, 80)}.get(action[0], (255, 255, 255)),
             }
@@ -118,6 +120,7 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
                 "Compara posicion %s con pivote" % action[1] if action and action[0] == "pivot" else
                 "Compara posicion %s con valor guardado" % action[1] if action and action[0] == "held_compare" else
                 "Descarta un valor fuera de orden" if action and action[0] == "remove" else
+                "Distribuye cuentas de la posicion %s" % action[1] if action and action[0] == "bead" else
                 "Limite de intentos alcanzado" if action and action[0] == "limit" else "Preparado"
             )
             screen.blit(small.render(name + ": " + description, True, (220, 220, 220)), (20, 390 + 24 * i))
