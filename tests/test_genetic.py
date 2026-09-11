@@ -6,6 +6,7 @@ from genetic.uniform_crossover import uniform_crossover
 from genetic.tournament_selection import tournament_selection
 from genetic.roulette_selection import roulette_selection
 from genetic.elitism import elitism
+from genetic.binary_genome import binary_genome
 
 
 class MutationTest(unittest.TestCase):
@@ -65,3 +66,10 @@ class ElitismTest(unittest.TestCase):
         winner = list(elitism(a, b))[-1]['child']
         self.assertEqual(winner, b)
         self.assertIsNot(winner, b)
+
+
+class BinaryGenomeTest(unittest.TestCase):
+    def test_representation(self):
+        values = list(binary_genome([0]*12, [], 4))[-1]['child']
+        self.assertEqual(len(values), 12)
+        self.assertTrue(set(values) <= {0, 1})
