@@ -9,8 +9,9 @@ from genetic.tournament_selection import tournament_selection
 from genetic.roulette_selection import roulette_selection
 from genetic.elitism import elitism
 from genetic.binary_genome import binary_genome
+from genetic.real_genome import real_genome
 
-ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover, 'Seleccion torneo': tournament_selection, 'Seleccion ruleta': roulette_selection, 'Elitismo': elitism, 'Genoma binario': binary_genome}
+ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover, 'Seleccion torneo': tournament_selection, 'Seleccion ruleta': roulette_selection, 'Elitismo': elitism, 'Genoma binario': binary_genome, 'Genoma real': real_genome}
 
 
 def run_genetic_mode(screen):
@@ -62,7 +63,8 @@ def run_genetic_mode(screen):
             for i, value in enumerate(genome):
                 color = (220, 120, 70) if row == 2 and state and state['focus'] == i else (60, 110, 150)
                 pygame.draw.rect(screen, color, (180 + i * 45, y, 39, 38), border_radius=4)
-                screen.blit(font.render(str(value), True, (255, 255, 255)), (193 + i * 45, y + 8))
+                label = (small if len(str(value)) > 2 else font).render(str(value), True, (255, 255, 255))
+                screen.blit(label, label.get_rect(center=(199 + i * 45, y + 19)))
         if state:
             screen.blit(small.render(state['message'], True, (220, 220, 220)), (180, 445))
         for button in buttons.values():

@@ -7,6 +7,7 @@ from genetic.tournament_selection import tournament_selection
 from genetic.roulette_selection import roulette_selection
 from genetic.elitism import elitism
 from genetic.binary_genome import binary_genome
+from genetic.real_genome import real_genome
 
 
 class MutationTest(unittest.TestCase):
@@ -73,3 +74,10 @@ class BinaryGenomeTest(unittest.TestCase):
         values = list(binary_genome([0]*12, [], 4))[-1]['child']
         self.assertEqual(len(values), 12)
         self.assertTrue(set(values) <= {0, 1})
+
+
+class RealGenomeTest(unittest.TestCase):
+    def test_representation(self):
+        values = list(real_genome([0]*12, [], 4))[-1]['child']
+        self.assertEqual(len(values), 12)
+        self.assertTrue(all(0 <= value <= 1 for value in values))
