@@ -312,3 +312,8 @@ class DifferentialTests(unittest.TestCase):
                 self.assertEqual(status, 'found' if target in values else 'not_found')
                 if status == 'found':
                     self.assertEqual(values[index], target)
+
+    def test_extended_factorial(self):
+        import math
+        from numeric.factorial import factorial
+        for n in range(25): self.assertEqual(list(factorial(n))[-1]['result'], math.factorial(n))
