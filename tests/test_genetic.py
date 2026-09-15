@@ -8,6 +8,7 @@ from genetic.roulette_selection import roulette_selection
 from genetic.elitism import elitism
 from genetic.binary_genome import binary_genome
 from genetic.real_genome import real_genome
+from genetic.permutation_genome import permutation_genome
 
 
 class MutationTest(unittest.TestCase):
@@ -81,3 +82,9 @@ class RealGenomeTest(unittest.TestCase):
         values = list(real_genome([0]*12, [], 4))[-1]['child']
         self.assertEqual(len(values), 12)
         self.assertTrue(all(0 <= value <= 1 for value in values))
+
+
+class PermutationTest(unittest.TestCase):
+    def test_representation(self):
+        values = list(permutation_genome([0]*12, [], 4))[-1]['child']
+        self.assertEqual(sorted(values), list(range(12)))
