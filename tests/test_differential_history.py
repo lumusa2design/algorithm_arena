@@ -317,3 +317,8 @@ class DifferentialTests(unittest.TestCase):
         import math
         from numeric.factorial import factorial
         for n in range(25): self.assertEqual(list(factorial(n))[-1]['result'], math.factorial(n))
+
+    def test_extended_power(self):
+        from numeric.power import power
+        for a in range(9):
+            for b in range(9): self.assertEqual(list(power(a,b))[-1]['result'], a**b)
