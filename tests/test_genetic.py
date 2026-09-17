@@ -9,6 +9,7 @@ from genetic.elitism import elitism
 from genetic.binary_genome import binary_genome
 from genetic.real_genome import real_genome
 from genetic.permutation_genome import permutation_genome
+from genetic.dynamic_mutation import dynamic_mutation
 
 
 class MutationTest(unittest.TestCase):
@@ -88,3 +89,11 @@ class PermutationTest(unittest.TestCase):
     def test_representation(self):
         values = list(permutation_genome([0]*12, [], 4))[-1]['child']
         self.assertEqual(sorted(values), list(range(12)))
+
+
+class DynamicMutationTest(unittest.TestCase):
+    def test_steps_and_determinism(self):
+        steps = list(dynamic_mutation([0]*12, [], 4))
+        self.assertEqual(len(steps), 61)
+        self.assertEqual(steps, list(dynamic_mutation([0]*12, [], 4)))
+        self.assertTrue(set(steps[-1]['child']) <= {0, 1})
