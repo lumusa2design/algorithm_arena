@@ -322,3 +322,9 @@ class DifferentialTests(unittest.TestCase):
         from numeric.power import power
         for a in range(9):
             for b in range(9): self.assertEqual(list(power(a,b))[-1]['result'], a**b)
+
+    def test_extended_euclid(self):
+        import math
+        from numeric.euclid import euclid
+        for a in range(12):
+            for b in range(12): self.assertEqual(list(euclid(a,b))[-1]['result'], math.gcd(a,b))
