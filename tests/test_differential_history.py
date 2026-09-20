@@ -328,3 +328,7 @@ class DifferentialTests(unittest.TestCase):
         from numeric.euclid import euclid
         for a in range(12):
             for b in range(12): self.assertEqual(list(euclid(a,b))[-1]['result'], math.gcd(a,b))
+
+    def test_extended_binary_conversion(self):
+        from numeric.binary_conversion import binary_conversion
+        for n in range(128): self.assertEqual(list(binary_conversion(n))[-1]['result'], format(n,'b'))
