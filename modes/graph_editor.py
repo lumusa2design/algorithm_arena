@@ -13,6 +13,7 @@ from graphs.bidirectional_search import bidirectional_search
 from graphs.a_star import a_star
 from graphs.floyd_warshall import floyd_warshall
 from graphs.johnson import johnson
+from graphs.beam_search import beam_search
 from modes.graph_visualizer import run_graph_visualization
 
 NODE_RADIUS = 20
@@ -59,7 +60,8 @@ def run_graph_editor(screen):
         ("Bidireccional", bidirectional_search),
         ("A*", a_star),
         ("Floyd-Warshall", floyd_warshall),
-        ("Johnson", johnson)
+        ("Johnson", johnson),
+        ("Busqueda haz", beam_search)
     ]
     algo_index = 0
 
@@ -179,13 +181,15 @@ def run_graph_editor(screen):
 
                 if btn_run.clicked(event.pos) and start_node is not None:
                     selected_algorithm = algorithms[algo_index][1]
-                    if selected_algorithm in (bidirectional_search, a_star) and target_node is None:
+                    if selected_algorithm in (bidirectional_search, a_star, beam_search) and target_node is None:
                         explanation = "Selecciona destino con D"
                     else:
                         if selected_algorithm is bidirectional_search:
                             selected_algorithm = lambda g, s: bidirectional_search(g, s, target_node)
                         elif selected_algorithm is a_star:
                             selected_algorithm = lambda g, s: a_star(g, s, target_node, positions)
+                        elif selected_algorithm is beam_search:
+                            selected_algorithm = lambda g, s: beam_search(g, s, target_node, positions, width=2)
                         run_graph_visualization(screen, selected_algorithm, graph, positions, start_node, target_node)
 
                 if btn_save.clicked(event.pos):
