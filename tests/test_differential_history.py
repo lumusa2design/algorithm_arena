@@ -332,3 +332,9 @@ class DifferentialTests(unittest.TestCase):
     def test_extended_binary_conversion(self):
         from numeric.binary_conversion import binary_conversion
         for n in range(128): self.assertEqual(list(binary_conversion(n))[-1]['result'], format(n,'b'))
+
+    def test_extended_sieve(self):
+        from numeric.sieve import sieve
+        for n in range(35):
+            expected=[x for x in range(2,n+1) if all(x%d for d in range(2,x))]
+            self.assertEqual(list(sieve(n))[-1]['result'], expected)
