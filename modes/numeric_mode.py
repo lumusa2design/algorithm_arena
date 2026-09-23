@@ -11,6 +11,7 @@ from numeric.fractional_knapsack import fractional_knapsack
 from numeric.modular_exponentiation import modular_exponentiation
 from numeric.greedy_change import greedy_change
 from numeric.simulated_annealing import simulated_annealing
+from numeric.gauss_jordan import gauss_jordan
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -20,7 +21,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -84,12 +85,13 @@ def run_numeric_mode(screen):
                     pygame.draw.circle(screen, (80, 220, 130) if hit else (230, 100, 90),
                                        (int(260 + px * 210), int(440 - py * 210)), 2)
             for i, value in enumerate(state.get('values', [])[-24:]):
-                x, y = 35 + (i % 6) * 125, 245 + (i // 6) * 43
+                matrix_mode = names[index] in ('Gauss-Jordan', 'Cholesky')
+                x, y = (130, 245 + i * 43) if matrix_mode else (35 + (i % 6) * 125, 245 + (i // 6) * 43)
                 label = str(value)
                 original_index = max(0, len(state.get('values', [])) - 24) + i
                 color = (220, 100, 70) if state.get('focus') == original_index else (60, 105, 145)
-                pygame.draw.rect(screen, color, (x, y, 110, 34), border_radius=4)
-                screen.blit(small.render(label[:12], True, (255, 255, 255)), (x + 5, y + 8))
+                pygame.draw.rect(screen, color, (x, y, 540 if matrix_mode else 110, 34), border_radius=4)
+                screen.blit(small.render(label[:60] if matrix_mode else label[:12], True, (255, 255, 255)), (x + 5, y + 8))
             screen.blit(small.render(state.get('message', '')[:90], True, (230, 230, 230)), (35, 450))
             if names[index] in ('Maximo de lista', 'Minimo de lista', 'Media de lista'):
                 screen.blit(small.render('n: elementos | m: semilla de la lista', True, (190, 190, 190)), (35, 220))
