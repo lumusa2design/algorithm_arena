@@ -338,3 +338,8 @@ class DifferentialTests(unittest.TestCase):
         for n in range(35):
             expected=[x for x in range(2,n+1) if all(x%d for d in range(2,x))]
             self.assertEqual(list(sieve(n))[-1]['result'], expected)
+
+    def test_extended_missing_number(self):
+        from numeric.missing_number import missing_number
+        for n in range(25):
+            for m in range(n+1): self.assertEqual(list(missing_number(n,m))[-1]['result'],m)
