@@ -343,3 +343,9 @@ class DifferentialTests(unittest.TestCase):
         from numeric.missing_number import missing_number
         for n in range(25):
             for m in range(n+1): self.assertEqual(list(missing_number(n,m))[-1]['result'],m)
+
+    def test_extended_modular_exponentiation(self):
+        from numeric.modular_exponentiation import modular_exponentiation
+        for a in range(6):
+            for b in range(6):
+                for p in range(1,6): self.assertEqual(list(modular_exponentiation(a,b,p))[-1]['result'],pow(a,b,p))
