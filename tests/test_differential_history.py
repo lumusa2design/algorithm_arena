@@ -349,3 +349,10 @@ class DifferentialTests(unittest.TestCase):
         for a in range(6):
             for b in range(6):
                 for p in range(1,6): self.assertEqual(list(modular_exponentiation(a,b,p))[-1]['result'],pow(a,b,p))
+
+    def test_extended_count_ways(self):
+        from numeric.count_ways import count_ways
+        a,b=1,1
+        for n in range(20):
+            self.assertEqual(list(count_ways(n))[-1]['result'],a)
+            a,b=b,a+b
