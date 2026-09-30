@@ -356,3 +356,11 @@ class DifferentialTests(unittest.TestCase):
         for n in range(20):
             self.assertEqual(list(count_ways(n))[-1]['result'],a)
             a,b=b,a+b
+
+    def test_extended_fibonacci(self):
+        from numeric.fibonacci import fibonacci
+        a,b=0,1
+        expected=[]
+        for n in range(20):
+            self.assertEqual(list(fibonacci(n))[-1]['values'],expected)
+            expected=expected+[a]; a,b=b,a+b
