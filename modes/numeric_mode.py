@@ -15,6 +15,7 @@ from numeric.gauss_jordan import gauss_jordan
 from numeric.cholesky import cholesky
 from numeric.conjugate_gradient import conjugate_gradient
 from numeric.taylor import taylor
+from numeric.fourier import fourier
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -24,7 +25,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -108,6 +109,8 @@ def run_numeric_mode(screen):
                 screen.blit(small.render('Ejemplo de matriz fijo: no utiliza n, m ni p', True, (190, 190, 190)), (35, 220))
             if names[index] == 'Taylor (exponencial)':
                 screen.blit(small.render('n: numero de terminos | m: valor de x', True, (190, 190, 190)), (35, 220))
+            if names[index] == 'Serie de Fourier':
+                screen.blit(small.render('Onda cuadrada: n terminos, m grados', True, (190, 190, 190)), (35, 220))
             screen.blit(small.render(f'Paso {position + 1} de {len(steps)}', True, (200, 200, 200)), (35, 478))
         for button in buttons.values():
             button.draw(screen, small, pygame.mouse.get_pos())
