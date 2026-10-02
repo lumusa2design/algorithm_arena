@@ -364,3 +364,10 @@ class DifferentialTests(unittest.TestCase):
         for n in range(20):
             self.assertEqual(list(fibonacci(n))[-1]['values'],expected)
             expected=expected+[a]; a,b=b,a+b
+
+    def test_extended_lucas(self):
+        from numeric.lucas import lucas
+        a,b=2,1
+        for n in range(20):
+            self.assertEqual(list(lucas(n))[-1]['result'],a)
+            a,b=b,a+b
