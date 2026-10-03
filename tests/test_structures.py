@@ -11,6 +11,7 @@ from structures.segment_tree import SegmentTree
 from structures.avl_tree import AVLTree
 from structures.disjoint_set import DisjointSet
 from structures.matrix import Matrix
+from structures.btree import BTree
 
 
 class StackTest(unittest.TestCase):
@@ -168,3 +169,14 @@ class MatrixTest(unittest.TestCase):
             matrix.get(1, 0)
         with self.assertRaises(IndexError):
             matrix.get(-1, 0)
+
+
+class BTreeTest(unittest.TestCase):
+    def test_insert_and_extract(self):
+        tree = BTree()
+        values = [5, 1, 9, 3, 5, 7, 2, 8, 4, 6]
+        for value in values:
+            tree.push(value)
+        self.assertEqual(tree.snapshot(), tuple(sorted(values)))
+        self.assertGreater(len(tree.levels()), 1)
+        self.assertEqual([tree.pop() for _ in values], sorted(values))
