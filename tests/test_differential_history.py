@@ -371,3 +371,10 @@ class DifferentialTests(unittest.TestCase):
         for n in range(20):
             self.assertEqual(list(lucas(n))[-1]['result'],a)
             a,b=b,a+b
+
+    def test_extended_tribonacci(self):
+        from numeric.tribonacci import tribonacci
+        a,b,c=0,0,1
+        for n in range(20):
+            self.assertEqual(list(tribonacci(n))[-1]['result'],a)
+            a,b,c=b,c,a+b+c
