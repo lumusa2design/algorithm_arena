@@ -15,11 +15,12 @@ from structures.avl_tree import AVLTree
 from structures.disjoint_set import DisjointSet
 from structures.matrix import Matrix
 from structures.btree import BTree
+from structures.trie import Trie
 
 STRUCTURES = {'Pila (LIFO)': Stack, 'Cola (FIFO)': Queue, 'Lista enlazada': LinkedList,
               'Lista doble': DoubleLinkedList, 'Monticulo minimo': Heap, 'Arbol binario': BinaryTree,
               'Tabla hash': HashTable, 'Arbol Fenwick': Fenwick, 'Arbol de segmentos': SegmentTree,
-              'Arbol AVL': AVLTree, 'Conjuntos disjuntos': DisjointSet, 'Matriz': Matrix, 'Arbol B': BTree}
+              'Arbol AVL': AVLTree, 'Conjuntos disjuntos': DisjointSet, 'Matriz': Matrix, 'Arbol B': BTree, 'Trie': Trie}
 
 
 def run_structure_mode(screen):
@@ -96,6 +97,9 @@ def run_structure_mode(screen):
                     pygame.draw.rect(screen, (65, 110, 150), (x - 45, y - 16, 90, 32), border_radius=4)
                     text = small.render('|'.join(map(str, keys)) or '-', True, (255, 255, 255))
                     screen.blit(text, text.get_rect(center=(x, y)))
+        if isinstance(structure, Trie):
+            for depth, prefixes in enumerate(structure.levels()):
+                screen.blit(small.render(f'Nivel {depth}: ' + ' | '.join(prefixes), True, (220, 220, 220)), (80, 175 + depth * 45))
         if isinstance(structure, SegmentTree):
             screen.blit(small.render('Valores: ' + str(structure.values), True, (220, 220, 220)), (80, 190))
             screen.blit(small.render('Nodos internos: ' + str(structure.tree[1:structure.size]), True, (100, 220, 170)), (80, 240))
@@ -128,7 +132,7 @@ def run_structure_mode(screen):
             for i in range(1, len(values)):
                 pygame.draw.line(screen, (140, 140, 140), tree_position((i - 1) // 2), tree_position(i), 2)
         for i, value in enumerate(values):
-            if isinstance(structure, (BinaryTree, HashTable, Fenwick, SegmentTree, Matrix, BTree)):
+            if isinstance(structure, (BinaryTree, HashTable, Fenwick, SegmentTree, Matrix, BTree, Trie)):
                 continue
             if isinstance(structure, Heap):
                 x, y = tree_position(i)
@@ -156,6 +160,7 @@ def run_structure_mode(screen):
                        'Union-find: une dos raices y comprime caminos' if isinstance(structure, DisjointSet) else
                        'Matriz: elementos organizados en filas y columnas' if isinstance(structure, Matrix) else
                        'Arbol B: nodos con varias claves; extrae el minimo' if isinstance(structure, BTree) else
+                       'Trie: comparte prefijos; claves de ejemplo numericas' if isinstance(structure, Trie) else
                        'Lista doble: enlaces en ambos sentidos' if isinstance(structure, DoubleLinkedList) else
                        'Lista: cada nodo apunta al siguiente')
         screen.blit(small.render(description, True, (190, 190, 190)), (100, 400))

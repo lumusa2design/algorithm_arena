@@ -12,6 +12,7 @@ from structures.avl_tree import AVLTree
 from structures.disjoint_set import DisjointSet
 from structures.matrix import Matrix
 from structures.btree import BTree
+from structures.trie import Trie
 
 
 class StackTest(unittest.TestCase):
@@ -180,3 +181,15 @@ class BTreeTest(unittest.TestCase):
         self.assertEqual(tree.snapshot(), tuple(sorted(values)))
         self.assertGreater(len(tree.levels()), 1)
         self.assertEqual([tree.pop() for _ in values], sorted(values))
+
+
+class TrieTest(unittest.TestCase):
+    def test_prefixes_and_removal(self):
+        trie = Trie()
+        for word in ('12', '123', '19'):
+            trie.push(word)
+        self.assertTrue(trie.contains('12'))
+        self.assertFalse(trie.contains('1'))
+        self.assertEqual(trie.pop(), '12')
+        self.assertFalse(trie.contains('12'))
+        self.assertTrue(trie.contains('123'))
