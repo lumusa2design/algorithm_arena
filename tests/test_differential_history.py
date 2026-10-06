@@ -378,3 +378,9 @@ class DifferentialTests(unittest.TestCase):
         for n in range(20):
             self.assertEqual(list(tribonacci(n))[-1]['result'],a)
             a,b,c=b,c,a+b+c
+
+    def test_extended_maximum(self):
+        from numeric.max_number import max_number
+        for seed in range(15):
+            result=list(max_number(20,seed))[-1]
+            self.assertEqual(result['result'],max(result['values']))
