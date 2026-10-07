@@ -16,6 +16,7 @@ from numeric.cholesky import cholesky
 from numeric.conjugate_gradient import conjugate_gradient
 from numeric.taylor import taylor
 from numeric.fourier import fourier
+from numeric.kmeans import kmeans
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -25,7 +26,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -34,7 +35,7 @@ def run_numeric_mode(screen):
     small = pygame.font.SysFont('consolas', 15)
     names = list(ALGORITHMS)
     index = 0
-    numbers, active = ['10', '4', '13'], 0
+    numbers, active = ['10', '4', '3'], 0
     steps, position = [], -1
     fields = [pygame.Rect(130, 155, 130, 40), pygame.Rect(330, 155, 130, 40), pygame.Rect(530, 155, 130, 40)]
     buttons = {'back': Button((20, 20, 120, 40), 'Volver'),
@@ -68,7 +69,7 @@ def run_numeric_mode(screen):
                     limit = 999 if names[index] in ('Numeros amigos', 'Monte Carlo (pi)', 'Cambio voraz') else 40
                     n, other, modulus = (min(limit, int(value)) for value in numbers)
                     numbers = [str(n), str(other), str(modulus)]
-                    arguments = (n, other, modulus) if names[index] == 'Exponenciacion modular' else (n, other)
+                    arguments = (n, other, modulus) if names[index] in ('Exponenciacion modular', 'K-means') else (n, other)
                     steps = list(ALGORITHMS[names[index]](*arguments))
                     position = 0
                 if buttons['prev'].clicked(event.pos) and position > 0:
@@ -88,6 +89,13 @@ def run_numeric_mode(screen):
                 for px, py, hit in state['points']:
                     pygame.draw.circle(screen, (80, 220, 130) if hit else (230, 100, 90),
                                        (int(260 + px * 210), int(440 - py * 210)), 2)
+            if 'scatter' in state:
+                colors = [(240, 100, 100), (100, 200, 240), (120, 230, 130), (240, 200, 90), (200, 130, 230)]
+                pygame.draw.rect(screen, (80, 80, 80), (260, 230, 210, 210), 1)
+                for px, py, group in state['scatter']:
+                    pygame.draw.circle(screen, colors[group % len(colors)], (int(260 + px * 210), int(440 - py * 210)), 4)
+                for group, (px, py) in enumerate(state.get('centers', [])):
+                    pygame.draw.circle(screen, colors[group % len(colors)], (int(260 + px * 210), int(440 - py * 210)), 8, 2)
             for i, value in enumerate(state.get('values', [])[-24:]):
                 matrix_mode = names[index] in ('Gauss-Jordan', 'Cholesky')
                 x, y = (130, 245 + i * 43) if matrix_mode else (35 + (i % 6) * 125, 245 + (i // 6) * 43)
@@ -111,6 +119,8 @@ def run_numeric_mode(screen):
                 screen.blit(small.render('n: numero de terminos | m: valor de x', True, (190, 190, 190)), (35, 220))
             if names[index] == 'Serie de Fourier':
                 screen.blit(small.render('Onda cuadrada: n terminos, m grados', True, (190, 190, 190)), (35, 220))
+            if names[index] == 'K-means':
+                screen.blit(small.render('n: puntos | m: semilla | p: grupos', True, (190, 190, 190)), (35, 220))
             screen.blit(small.render(f'Paso {position + 1} de {len(steps)}', True, (200, 200, 200)), (35, 478))
         for button in buttons.values():
             button.draw(screen, small, pygame.mouse.get_pos())
