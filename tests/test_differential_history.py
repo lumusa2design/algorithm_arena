@@ -384,3 +384,9 @@ class DifferentialTests(unittest.TestCase):
         for seed in range(15):
             result=list(max_number(20,seed))[-1]
             self.assertEqual(result['result'],max(result['values']))
+
+    def test_extended_minimum(self):
+        from numeric.min_number import min_number
+        for seed in range(15):
+            result=list(min_number(20,seed))[-1]
+            self.assertEqual(result['result'],min(result['values']))
