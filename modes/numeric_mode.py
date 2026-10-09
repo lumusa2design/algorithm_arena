@@ -17,6 +17,7 @@ from numeric.conjugate_gradient import conjugate_gradient
 from numeric.taylor import taylor
 from numeric.fourier import fourier
 from numeric.kmeans import kmeans
+from numeric.bresenham import bresenham
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -26,7 +27,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Bresenham': bresenham, 'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -96,6 +97,11 @@ def run_numeric_mode(screen):
                     pygame.draw.circle(screen, colors[group % len(colors)], (int(260 + px * 210), int(440 - py * 210)), 4)
                 for group, (px, py) in enumerate(state.get('centers', [])):
                     pygame.draw.circle(screen, colors[group % len(colors)], (int(260 + px * 210), int(440 - py * 210)), 8, 2)
+            if 'grid' in state:
+                x_end, y_end = state['endpoint']
+                pixel_size = max(4, min(30, 200 // (max(abs(x_end), abs(y_end)) + 1)))
+                for x, y in state['grid']:
+                    pygame.draw.rect(screen, (90, 210, 150), (270 + x * pixel_size, 240 + y * pixel_size, pixel_size - 1, pixel_size - 1))
             for i, value in enumerate(state.get('values', [])[-24:]):
                 matrix_mode = names[index] in ('Gauss-Jordan', 'Cholesky')
                 x, y = (130, 245 + i * 43) if matrix_mode else (35 + (i % 6) * 125, 245 + (i // 6) * 43)
@@ -121,6 +127,8 @@ def run_numeric_mode(screen):
                 screen.blit(small.render('Onda cuadrada: n terminos, m grados', True, (190, 190, 190)), (35, 220))
             if names[index] == 'K-means':
                 screen.blit(small.render('n: puntos | m: semilla | p: grupos', True, (190, 190, 190)), (35, 220))
+            if names[index] in ('Bresenham', 'DDA'):
+                screen.blit(small.render('Dibuja desde (0,0) hasta (n,m)', True, (190, 190, 190)), (35, 220))
             screen.blit(small.render(f'Paso {position + 1} de {len(steps)}', True, (200, 200, 200)), (35, 478))
         for button in buttons.values():
             button.draw(screen, small, pygame.mouse.get_pos())
