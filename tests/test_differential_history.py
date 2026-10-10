@@ -390,3 +390,9 @@ class DifferentialTests(unittest.TestCase):
         for seed in range(15):
             result=list(min_number(20,seed))[-1]
             self.assertEqual(result['result'],min(result['values']))
+
+    def test_extended_mean(self):
+        from numeric.mean import mean
+        for seed in range(15):
+            result=list(mean(20,seed))[-1]
+            self.assertEqual(result['result'],sum(result['values'])/20)
