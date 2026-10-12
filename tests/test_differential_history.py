@@ -396,3 +396,9 @@ class DifferentialTests(unittest.TestCase):
         for seed in range(15):
             result=list(mean(20,seed))[-1]
             self.assertEqual(result['result'],sum(result['values'])/20)
+
+    def test_extended_monte_carlo(self):
+        from numeric.monte_carlo import monte_carlo
+        for seed in range(10):
+            result=list(monte_carlo(30,seed))[-1]
+            self.assertEqual(result['result'],4*sum(p[2] for p in result['points'])/30)
