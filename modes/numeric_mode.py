@@ -19,6 +19,7 @@ from numeric.fourier import fourier
 from numeric.kmeans import kmeans
 from numeric.bresenham import bresenham
 from numeric.dda import dda
+from numeric.nsga2_selection import nsga2_selection
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -28,7 +29,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'DDA': dda, 'Bresenham': bresenham, 'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'NSGA-II seleccion': nsga2_selection, 'DDA': dda, 'Bresenham': bresenham, 'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -71,7 +72,7 @@ def run_numeric_mode(screen):
                     limit = 999 if names[index] in ('Numeros amigos', 'Monte Carlo (pi)', 'Cambio voraz') else 40
                     n, other, modulus = (min(limit, int(value)) for value in numbers)
                     numbers = [str(n), str(other), str(modulus)]
-                    arguments = (n, other, modulus) if names[index] in ('Exponenciacion modular', 'K-means') else (n, other)
+                    arguments = (n, other, modulus) if names[index] in ('Exponenciacion modular', 'K-means', 'NSGA-II seleccion') else (n, other)
                     steps = list(ALGORITHMS[names[index]](*arguments))
                     position = 0
                 if buttons['prev'].clicked(event.pos) and position > 0:
@@ -128,6 +129,8 @@ def run_numeric_mode(screen):
                 screen.blit(small.render('Onda cuadrada: n terminos, m grados', True, (190, 190, 190)), (35, 220))
             if names[index] == 'K-means':
                 screen.blit(small.render('n: puntos | m: semilla | p: grupos', True, (190, 190, 190)), (35, 220))
+            if names[index] == 'NSGA-II seleccion':
+                screen.blit(small.render('n: puntos | m: semilla | p: seleccionados; minimiza ambos objetivos', True, (190, 190, 190)), (35, 220))
             if names[index] in ('Bresenham', 'DDA'):
                 screen.blit(small.render('Dibuja desde (0,0) hasta (n,m)', True, (190, 190, 190)), (35, 220))
             screen.blit(small.render(f'Paso {position + 1} de {len(steps)}', True, (200, 200, 200)), (35, 478))
