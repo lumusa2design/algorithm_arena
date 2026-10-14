@@ -402,3 +402,10 @@ class DifferentialTests(unittest.TestCase):
         for seed in range(10):
             result=list(monte_carlo(30,seed))[-1]
             self.assertEqual(result['result'],4*sum(p[2] for p in result['points'])/30)
+
+    def test_extended_greedy_change(self):
+        from numeric.greedy_change import greedy_change
+        for amount in range(300):
+            result=list(greedy_change(amount))[-1]['result']
+            self.assertEqual(sum(result),amount)
+            self.assertEqual(result,sorted(result,reverse=True))
