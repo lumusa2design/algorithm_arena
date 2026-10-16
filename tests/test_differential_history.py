@@ -409,3 +409,11 @@ class DifferentialTests(unittest.TestCase):
             result=list(greedy_change(amount))[-1]['result']
             self.assertEqual(sum(result),amount)
             self.assertEqual(result,sorted(result,reverse=True))
+
+    def test_extended_limited_change(self):
+        from numeric.limited_change import limited_change
+        for amount in range(50):
+            for stock in range(4):
+                result=list(limited_change(amount,stock))[-1]
+                self.assertEqual(sum(result['result'])+result['remaining'],amount)
+                self.assertTrue(all(result['result'].count(x)<=stock for x in set(result['result'])))
