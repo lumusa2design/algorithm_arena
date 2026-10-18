@@ -417,3 +417,11 @@ class DifferentialTests(unittest.TestCase):
                 result=list(limited_change(amount,stock))[-1]
                 self.assertEqual(sum(result['result'])+result['remaining'],amount)
                 self.assertTrue(all(result['result'].count(x)<=stock for x in set(result['result'])))
+
+    def test_extended_knapsack(self):
+        import itertools
+        from numeric.knapsack import knapsack
+        for seed in range(6):
+            r=list(knapsack(15,seed))[-1]; items=r['items']
+            expected=max(sum(v for (w,v),f in zip(items,flags) if f) for flags in itertools.product((0,1),repeat=5) if sum(w for (w,v),f in zip(items,flags) if f)<=15)
+            self.assertEqual(r['result'],expected)
