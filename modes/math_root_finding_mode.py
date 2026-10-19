@@ -4,6 +4,7 @@ from maths.root_finding.bisection import Bisection
 from maths.root_finding.regula_falsi import RegulaFalsi
 from maths.root_finding.newton_raphson import NewtonRaphson
 from maths.root_finding.secant import Secant
+from maths.root_finding.brent import Brent
 from modes.math_root_finding_visualizer import run_math_root_finding_visualizer
 
 
@@ -13,7 +14,8 @@ def run_math_root_finding_mode(screen):
     buttons = [(Button((260, 210, 280, 45), 'Biseccion'), Bisection),
                (Button((260, 275, 280, 45), 'Regla falsa'), RegulaFalsi),
                (Button((260, 340, 280, 45), 'Newton-Raphson'), NewtonRaphson),
-               (Button((260, 405, 280, 45), 'Secante'), Secant)]
+               (Button((260, 405, 280, 45), 'Secante'), Secant),
+               (Button((260, 470, 280, 45), 'Brent'), Brent)]
     back = Button((20, 20, 120, 40), 'Volver')
     while True:
         clock.tick(60)

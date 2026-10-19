@@ -74,6 +74,8 @@ def run_math_root_finding_visualizer(screen, algo, f, x_range):
                 f"m = {m:.5f}   f(m) = {state['fm']:.5f}",
                 f"b = {b:.5f}   f(b) = {state['fb']:.5f}",
             ]
+            if 'method' in state:
+                info.append('Paso: ' + state['method'])
 
             y = 20
             for line in info:

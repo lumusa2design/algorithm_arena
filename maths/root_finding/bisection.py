@@ -14,6 +14,9 @@ class Bisection:
 
         if fa * fb > 0:
             raise ValueError("f(a) y f(b) deben tener signos opuestos")
+        if fa == 0 or fb == 0:
+            yield {"done": True, "root": a if fa == 0 else b}
+            return
 
         for k in range(1, self.max_iter + 1):
             m = (a + b) / 2
