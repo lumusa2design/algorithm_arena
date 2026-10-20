@@ -425,3 +425,9 @@ class DifferentialTests(unittest.TestCase):
             r=list(knapsack(15,seed))[-1]; items=r['items']
             expected=max(sum(v for (w,v),f in zip(items,flags) if f) for flags in itertools.product((0,1),repeat=5) if sum(w for (w,v),f in zip(items,flags) if f)<=15)
             self.assertEqual(r['result'],expected)
+
+    def test_extended_unbounded_knapsack(self):
+        from numeric.knapsack import knapsack
+        from numeric.unbounded_knapsack import unbounded_knapsack
+        for seed in range(8):
+            for n in range(15): self.assertGreaterEqual(list(unbounded_knapsack(n,seed))[-1]['result'],list(knapsack(n,seed))[-1]['result'])
