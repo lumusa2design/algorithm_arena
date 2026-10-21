@@ -87,8 +87,13 @@ def run_math_root_finding_visualizer(screen, algo, f, x_range):
             screen.blit(font.render(message, True, (230, 230, 230)), (20, height - 75))
         if state and 'x' in state:
             x, fx, next_x = state['x'], state['fx'], state['next_x']
-            pygame.draw.line(screen, (255, 170, 80), (map_x(x), map_y(fx)),
-                             (map_x(next_x), map_y(0)), 2)
+            if 'parabola' in state:
+                center, quadratic, linear, constant = state['parabola']
+                curve = [(map_x(t), map_y(quadratic * (t - center)**2 + linear * (t - center) + constant)) for t in xs]
+                pygame.draw.lines(screen, (255, 170, 80), False, curve, 2)
+            else:
+                pygame.draw.line(screen, (255, 170, 80), (map_x(x), map_y(fx)),
+                                 (map_x(next_x), map_y(0)), 2)
             pygame.draw.circle(screen, (80, 255, 120), (map_x(x), map_y(fx)), 5)
             if 'previous' in state:
                 pygame.draw.circle(screen, (240, 190, 80), (map_x(state['previous']), map_y(state['f_previous'])), 5)
