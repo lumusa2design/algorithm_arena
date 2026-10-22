@@ -431,3 +431,9 @@ class DifferentialTests(unittest.TestCase):
         from numeric.unbounded_knapsack import unbounded_knapsack
         for seed in range(8):
             for n in range(15): self.assertGreaterEqual(list(unbounded_knapsack(n,seed))[-1]['result'],list(knapsack(n,seed))[-1]['result'])
+
+    def test_extended_fractional_knapsack(self):
+        from numeric.knapsack import knapsack
+        from numeric.fractional_knapsack import fractional_knapsack
+        for seed in range(8):
+            for n in range(15): self.assertGreaterEqual(list(fractional_knapsack(n,seed))[-1]['result']+1e-9,list(knapsack(n,seed))[-1]['result'])
