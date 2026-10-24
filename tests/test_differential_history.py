@@ -437,3 +437,8 @@ class DifferentialTests(unittest.TestCase):
         from numeric.fractional_knapsack import fractional_knapsack
         for seed in range(8):
             for n in range(15): self.assertGreaterEqual(list(fractional_knapsack(n,seed))[-1]['result']+1e-9,list(knapsack(n,seed))[-1]['result'])
+
+    def test_extended_taylor(self):
+        import math
+        from numeric.taylor import taylor
+        for x in range(4): self.assertAlmostEqual(list(taylor(35,x))[-1]['result'],math.exp(x),places=7)
