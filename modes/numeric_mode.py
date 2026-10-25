@@ -23,6 +23,7 @@ from numeric.nsga2_selection import nsga2_selection
 from numeric.missing_number import missing_number
 from numeric.unbounded_knapsack import unbounded_knapsack
 from numeric.gale_shapley import gale_shapley
+from numeric.nash import nash
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -32,7 +33,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Gale-Shapley': gale_shapley, 'Mochila con repeticion': unbounded_knapsack, 'Numero ausente': missing_number, 'NSGA-II seleccion': nsga2_selection, 'DDA': dda, 'Bresenham': bresenham, 'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Equilibrio de Nash': nash, 'Gale-Shapley': gale_shapley, 'Mochila con repeticion': unbounded_knapsack, 'Numero ausente': missing_number, 'NSGA-II seleccion': nsga2_selection, 'DDA': dda, 'Bresenham': bresenham, 'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -110,6 +111,8 @@ def run_numeric_mode(screen):
             for i, value in enumerate(state.get('values', [])[-24:]):
                 matrix_mode = names[index] in ('Gauss-Jordan', 'Cholesky')
                 x, y = (130, 245 + i * 43) if matrix_mode else (35 + (i % 6) * 125, 245 + (i // 6) * 43)
+                if names[index] == 'Equilibrio de Nash':
+                    x, y = 260 + (i % 2) * 125, 265 + (i // 2) * 55
                 label = str(value)
                 original_index = max(0, len(state.get('values', [])) - 24) + i
                 color = (220, 100, 70) if state.get('focus') == original_index else (60, 105, 145)
@@ -128,6 +131,8 @@ def run_numeric_mode(screen):
                 screen.blit(small.render('Ejemplo de matriz fijo: no utiliza n, m ni p', True, (190, 190, 190)), (35, 220))
             if names[index] == 'Gale-Shapley':
                 screen.blit(small.render('Ejemplo fijo: 3 proponentes y 3 receptores', True, (190, 190, 190)), (35, 220))
+            if names[index] == 'Equilibrio de Nash':
+                screen.blit(small.render('Juego 2x2: m par dilema; m impar coordinacion', True, (190, 190, 190)), (35, 220))
             if names[index] == 'Taylor (exponencial)':
                 screen.blit(small.render('n: numero de terminos | m: valor de x', True, (190, 190, 190)), (35, 220))
             if names[index] == 'Serie de Fourier':
