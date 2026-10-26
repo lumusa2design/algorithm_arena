@@ -442,3 +442,10 @@ class DifferentialTests(unittest.TestCase):
         import math
         from numeric.taylor import taylor
         for x in range(4): self.assertAlmostEqual(list(taylor(35,x))[-1]['result'],math.exp(x),places=7)
+
+    def test_extended_fourier(self):
+        import math
+        from numeric.fourier import fourier
+        for n in range(12):
+            expected=4/math.pi*sum(math.sin((2*k+1)*math.pi/6)/(2*k+1) for k in range(n))
+            self.assertAlmostEqual(list(fourier(n,30))[-1]['result'],expected)
