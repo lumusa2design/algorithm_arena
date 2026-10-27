@@ -6,7 +6,7 @@ MODULES = (
     'insertion_sort', 'selection_sort', 'gnome_sort', 'cocktail_sort',
     'odd_even_sort', 'shell_sort', 'pancake_sort', 'heap_sort',
     'counting_sort', 'merge_sort', 'radix_sort', 'bucket_sort',
-    'three_way_quick_sort', 'tim_sort', 'cycle_sort',
+    'three_way_quick_sort', 'tim_sort', 'cycle_sort', 'run_aware_sort',
 )
 
 

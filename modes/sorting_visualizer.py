@@ -23,6 +23,7 @@ from sorting.cycle_sort import cycle_sort
 from sorting.bogo_sort import bogo_sort
 from sorting.stalin_sort import stalin_sort
 from sorting.bead_sort import bead_sort
+from sorting.run_aware_sort import run_aware_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -50,6 +51,7 @@ ALGO_MAP = {
     "Bogo Sort": bogo_sort,
     "Stalin Sort": stalin_sort,
     "Bead Sort": bead_sort,
+    "Natural Merge Sort": run_aware_sort,
 }
 
 
