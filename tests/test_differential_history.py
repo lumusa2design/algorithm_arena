@@ -449,3 +449,8 @@ class DifferentialTests(unittest.TestCase):
         for n in range(12):
             expected=4/math.pi*sum(math.sin((2*k+1)*math.pi/6)/(2*k+1) for k in range(n))
             self.assertAlmostEqual(list(fourier(n,30))[-1]['result'],expected)
+
+    def test_extended_logic_and(self):
+        from numeric.logic_and import logic_and
+        for a in range(2):
+            for b in range(2): self.assertEqual(list(logic_and(a,b))[-1]['result'],bool(a and b))
