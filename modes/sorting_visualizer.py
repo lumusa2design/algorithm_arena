@@ -24,6 +24,7 @@ from sorting.bogo_sort import bogo_sort
 from sorting.stalin_sort import stalin_sort
 from sorting.bead_sort import bead_sort
 from sorting.run_aware_sort import run_aware_sort
+from sorting.bogobogo_sort import bogobogo_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -52,6 +53,7 @@ ALGO_MAP = {
     "Stalin Sort": stalin_sort,
     "Bead Sort": bead_sort,
     "Natural Merge Sort": run_aware_sort,
+    "BogoBogo Sort": bogobogo_sort,
 }
 
 
@@ -61,7 +63,7 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
     small = pygame.font.SysFont("consolas", 16)
     names = [left_algo] + ([right_algo] if mode == "COMPARE" else [])
     # Bitonic Sort requires a power-of-two input size.
-    size = 4 if 'Bogo Sort' in names else 32 if 'Bitonic Sort' in names else 40
+    size = 4 if any(name in ('Bogo Sort', 'BogoBogo Sort') for name in names) else 32 if 'Bitonic Sort' in names else 40
     base = [random.randint(10, 100) for _ in range(size)]
     playback = SortingPlayback(base, *(ALGO_MAP[name] for name in names))
     btn_prev = Button((150, 540, 145, 40), "<- Paso")
