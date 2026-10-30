@@ -454,3 +454,8 @@ class DifferentialTests(unittest.TestCase):
         from numeric.logic_and import logic_and
         for a in range(2):
             for b in range(2): self.assertEqual(list(logic_and(a,b))[-1]['result'],bool(a and b))
+
+    def test_extended_logic_or(self):
+        from numeric.logic_or import logic_or
+        for a in range(2):
+            for b in range(2): self.assertEqual(list(logic_or(a,b))[-1]['result'],bool(a or b))
