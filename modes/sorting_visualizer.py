@@ -25,6 +25,7 @@ from sorting.stalin_sort import stalin_sort
 from sorting.bead_sort import bead_sort
 from sorting.run_aware_sort import run_aware_sort
 from sorting.bogobogo_sort import bogobogo_sort
+from sorting.adaptive_sort import adaptive_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -54,6 +55,7 @@ ALGO_MAP = {
     "Bead Sort": bead_sort,
     "Natural Merge Sort": run_aware_sort,
     "BogoBogo Sort": bogobogo_sort,
+    "Hibrido adaptativo": adaptive_sort,
 }
 
 
@@ -125,6 +127,7 @@ def run_sorting_visualization(screen, mode, left_algo, right_algo=None):
                 "Compara posicion %s con valor guardado" % action[1] if action and action[0] == "held_compare" else
                 "Descarta un valor fuera de orden" if action and action[0] == "remove" else
                 "Distribuye cuentas de la posicion %s" % action[1] if action and action[0] == "bead" else
+                "Estrategia elegida: " + action[0][9:] if action and action[0].startswith("strategy_") else
                 "Limite de intentos alcanzado" if action and action[0] == "limit" else "Preparado"
             )
             screen.blit(small.render(name + ": " + description, True, (220, 220, 220)), (20, 390 + 24 * i))
