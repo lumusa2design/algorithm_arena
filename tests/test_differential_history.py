@@ -463,3 +463,11 @@ class DifferentialTests(unittest.TestCase):
     def test_extended_logic_not(self):
         from numeric.logic_not import logic_not
         for a in range(2): self.assertEqual(list(logic_not(a))[-1]['result'],not bool(a))
+
+    def test_extended_nash(self):
+        from numeric.nash import nash
+        for sample in (0,1):
+            state=list(nash(0,sample))[-1]; game=state['game']
+            for r,c in state['result']:
+                self.assertGreaterEqual(game[r][c][0],game[1-r][c][0])
+                self.assertGreaterEqual(game[r][c][1],game[r][1-c][1])
