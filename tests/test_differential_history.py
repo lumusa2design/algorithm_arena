@@ -471,3 +471,10 @@ class DifferentialTests(unittest.TestCase):
             for r,c in state['result']:
                 self.assertGreaterEqual(game[r][c][0],game[1-r][c][0])
                 self.assertGreaterEqual(game[r][c][1],game[r][1-c][1])
+
+    def test_extended_bresenham(self):
+        from numeric.bresenham import bresenham
+        for x in range(-5,6):
+            for y in range(-5,6):
+                points=list(bresenham(x,y))[-1]['result']
+                self.assertEqual(points[0],(0,0)); self.assertEqual(points[-1],(x,y))
