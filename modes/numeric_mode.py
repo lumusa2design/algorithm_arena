@@ -26,6 +26,7 @@ from numeric.gale_shapley import gale_shapley
 from numeric.nash import nash
 from numeric.kalman_1d import kalman_1d
 from numeric.kalman_velocity import kalman_velocity
+from numeric.linear_svm import linear_svm
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -35,7 +36,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Kalman velocidad': kalman_velocity, 'Kalman 1D': kalman_1d, 'Equilibrio de Nash': nash, 'Gale-Shapley': gale_shapley, 'Mochila con repeticion': unbounded_knapsack, 'Numero ausente': missing_number, 'NSGA-II seleccion': nsga2_selection, 'DDA': dda, 'Bresenham': bresenham, 'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'SVM lineal': linear_svm, 'Kalman velocidad': kalman_velocity, 'Kalman 1D': kalman_1d, 'Equilibrio de Nash': nash, 'Gale-Shapley': gale_shapley, 'Mochila con repeticion': unbounded_knapsack, 'Numero ausente': missing_number, 'NSGA-II seleccion': nsga2_selection, 'DDA': dda, 'Bresenham': bresenham, 'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -78,7 +79,7 @@ def run_numeric_mode(screen):
                     limit = 999 if names[index] in ('Numeros amigos', 'Monte Carlo (pi)', 'Cambio voraz') else 40
                     n, other, modulus = (min(limit, int(value)) for value in numbers)
                     numbers = [str(n), str(other), str(modulus)]
-                    arguments = (n, other, modulus) if names[index] in ('Exponenciacion modular', 'K-means', 'NSGA-II seleccion') else (n, other)
+                    arguments = (n, other, modulus) if names[index] in ('Exponenciacion modular', 'K-means', 'NSGA-II seleccion', 'SVM lineal') else (n, other)
                     steps = list(ALGORITHMS[names[index]](*arguments))
                     position = 0
                 if buttons['prev'].clicked(event.pos) and position > 0:
@@ -105,6 +106,15 @@ def run_numeric_mode(screen):
                     pygame.draw.circle(screen, colors[group % len(colors)], (int(260 + px * 210), int(440 - py * 210)), 4)
                 for group, (px, py) in enumerate(state.get('centers', [])):
                     pygame.draw.circle(screen, colors[group % len(colors)], (int(260 + px * 210), int(440 - py * 210)), 8, 2)
+                if 'decision' in state:
+                    wx, wy, bias = state['decision']
+                    if abs(wy) > 1e-8:
+                        y0, y1 = -bias / wy, -(wx + bias) / wy
+                        if max(abs(y0), abs(y1)) < 100:
+                            original_clip = screen.get_clip()
+                            screen.set_clip(pygame.Rect(260, 230, 210, 210))
+                            pygame.draw.line(screen, (240, 240, 240), (260, int(440 - y0 * 210)), (470, int(440 - y1 * 210)), 2)
+                            screen.set_clip(original_clip)
             if 'grid' in state:
                 x_end, y_end = state['endpoint']
                 pixel_size = max(4, min(30, 200 // (max(abs(x_end), abs(y_end)) + 1)))
@@ -151,6 +161,8 @@ def run_numeric_mode(screen):
                 screen.blit(small.render('n: medidas | m: semilla | estado real fijo: 10', True, (190, 190, 190)), (35, 220))
             if names[index] == 'Kalman velocidad':
                 screen.blit(small.render('n: medidas | m: semilla | velocidad real: 1', True, (190, 190, 190)), (35, 220))
+            if names[index] == 'SVM lineal':
+                screen.blit(small.render('n: muestras | m: semilla | p: epocas', True, (190, 190, 190)), (35, 220))
             screen.blit(small.render(f'Paso {position + 1} de {len(steps)}', True, (200, 200, 200)), (35, 478))
         for button in buttons.values():
             button.draw(screen, small, pygame.mouse.get_pos())
