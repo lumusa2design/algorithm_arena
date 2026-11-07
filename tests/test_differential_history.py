@@ -478,3 +478,10 @@ class DifferentialTests(unittest.TestCase):
             for y in range(-5,6):
                 points=list(bresenham(x,y))[-1]['result']
                 self.assertEqual(points[0],(0,0)); self.assertEqual(points[-1],(x,y))
+
+    def test_extended_dda(self):
+        from numeric.dda import dda
+        for x in range(-5,6):
+            for y in range(-5,6):
+                points=list(dda(x,y))[-1]['result']
+                self.assertEqual(points[0],(0,0)); self.assertEqual(points[-1],(x,y))
