@@ -10,6 +10,7 @@ from genetic.binary_genome import binary_genome
 from genetic.real_genome import real_genome
 from genetic.permutation_genome import permutation_genome
 from genetic.dynamic_mutation import dynamic_mutation
+from genetic.real_valued import real_valued
 
 
 class MutationTest(unittest.TestCase):
@@ -97,3 +98,12 @@ class DynamicMutationTest(unittest.TestCase):
         self.assertEqual(len(steps), 61)
         self.assertEqual(steps, list(dynamic_mutation([0]*12, [], 4)))
         self.assertTrue(set(steps[-1]['child']) <= {0, 1})
+
+
+class RealValuedTest(unittest.TestCase):
+    def test_bounds_and_seed(self):
+        steps = list(real_valued([0]*12, [1]*12, 4))
+        self.assertTrue(all(0 <= value <= 1 for value in steps[-1]['child']))
+        self.assertEqual(steps, list(real_valued([0]*12, [1]*12, 4)))
+        with self.assertRaises(ValueError):
+            list(real_valued([0], [1, 0]))

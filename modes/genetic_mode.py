@@ -12,8 +12,9 @@ from genetic.binary_genome import binary_genome
 from genetic.real_genome import real_genome
 from genetic.permutation_genome import permutation_genome
 from genetic.dynamic_mutation import dynamic_mutation
+from genetic.real_valued import real_valued
 
-ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover, 'Seleccion torneo': tournament_selection, 'Seleccion ruleta': roulette_selection, 'Elitismo': elitism, 'Genoma binario': binary_genome, 'Genoma real': real_genome, 'Permutacion': permutation_genome, 'Mutacion dinamica': dynamic_mutation}
+ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover, 'Seleccion torneo': tournament_selection, 'Seleccion ruleta': roulette_selection, 'Elitismo': elitism, 'Genoma binario': binary_genome, 'Genoma real': real_genome, 'Permutacion': permutation_genome, 'Mutacion dinamica': dynamic_mutation, 'Cruce real': real_valued}
 
 
 def run_genetic_mode(screen):
