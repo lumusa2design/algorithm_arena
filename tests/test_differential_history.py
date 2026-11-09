@@ -485,3 +485,9 @@ class DifferentialTests(unittest.TestCase):
             for y in range(-5,6):
                 points=list(dda(x,y))[-1]['result']
                 self.assertEqual(points[0],(0,0)); self.assertEqual(points[-1],(x,y))
+
+    def test_extended_cholesky(self):
+        from numeric.cholesky import cholesky
+        L=list(cholesky())[-1]['result']; A=[[4,12,-16],[12,37,-43],[-16,-43,98]]
+        for i in range(3):
+            for j in range(3): self.assertAlmostEqual(sum(L[i][k]*L[j][k] for k in range(3)),A[i][j])
