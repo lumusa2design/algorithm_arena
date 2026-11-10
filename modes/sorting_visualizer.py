@@ -26,6 +26,7 @@ from sorting.bead_sort import bead_sort
 from sorting.run_aware_sort import run_aware_sort
 from sorting.bogobogo_sort import bogobogo_sort
 from sorting.adaptive_sort import adaptive_sort
+from sorting.parallel_sort import parallel_sort
 from modes.sorting_playback import SortingPlayback
 from visualizer import draw_bars, draw_panel
 from ui import Button
@@ -56,6 +57,7 @@ ALGO_MAP = {
     "Natural Merge Sort": run_aware_sort,
     "BogoBogo Sort": bogobogo_sort,
     "Hibrido adaptativo": adaptive_sort,
+    "Ordenacion paralela": parallel_sort,
 }
 
 
