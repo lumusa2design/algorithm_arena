@@ -491,3 +491,8 @@ class DifferentialTests(unittest.TestCase):
         L=list(cholesky())[-1]['result']; A=[[4,12,-16],[12,37,-43],[-16,-43,98]]
         for i in range(3):
             for j in range(3): self.assertAlmostEqual(sum(L[i][k]*L[j][k] for k in range(3)),A[i][j])
+
+    def test_extended_gauss_jordan(self):
+        from numeric.gauss_jordan import gauss_jordan
+        x,y,z=list(gauss_jordan())[-1]['result']
+        self.assertAlmostEqual(2*x+y-z,8); self.assertAlmostEqual(-3*x-y+2*z,-11); self.assertAlmostEqual(-2*x+y+2*z,-3)
