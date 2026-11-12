@@ -13,8 +13,9 @@ from genetic.real_genome import real_genome
 from genetic.permutation_genome import permutation_genome
 from genetic.dynamic_mutation import dynamic_mutation
 from genetic.real_valued import real_valued
+from genetic.sudoku_genetic import sudoku_genetic
 
-ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover, 'Seleccion torneo': tournament_selection, 'Seleccion ruleta': roulette_selection, 'Elitismo': elitism, 'Genoma binario': binary_genome, 'Genoma real': real_genome, 'Permutacion': permutation_genome, 'Mutacion dinamica': dynamic_mutation, 'Cruce real': real_valued}
+ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover, 'Seleccion torneo': tournament_selection, 'Seleccion ruleta': roulette_selection, 'Elitismo': elitism, 'Genoma binario': binary_genome, 'Genoma real': real_genome, 'Permutacion': permutation_genome, 'Mutacion dinamica': dynamic_mutation, 'Cruce real': real_valued, 'Sudoku 4x4 genetico': sudoku_genetic}
 
 
 def run_genetic_mode(screen):
@@ -59,8 +60,17 @@ def run_genetic_mode(screen):
         screen.fill((20, 20, 20))
         screen.blit(font.render('Algoritmos geneticos', True, (255, 255, 255)), (260, 25))
         state = steps[position] if position >= 0 else None
-        for row, label, genome in [(0, 'Progenitor A', parents[0]), (1, 'Progenitor B', parents[1]),
-                                    (2, 'Resultado', state['child'] if state else [])]:
+        rows = [] if names[index] == 'Sudoku 4x4 genetico' else [(0, 'Progenitor A', parents[0]), (1, 'Progenitor B', parents[1]),
+                                    (2, 'Resultado', state['child'] if state else [])]
+        if state and 'board' in state:
+            for r in range(4):
+                for c in range(4):
+                    rect = pygame.Rect(300 + c * 60, 160 + r * 60, 58, 58)
+                    pygame.draw.rect(screen, (80, 110, 125) if (r // 2 + c // 2) % 2 else (190, 195, 190), rect)
+                    color = (25, 25, 25) if state['clues'][r][c] else (30, 70, 180)
+                    label = font.render(str(state['board'][r][c]), True, color)
+                    screen.blit(label, label.get_rect(center=rect.center))
+        for row, label, genome in rows:
             y = 175 + row * 75
             screen.blit(small.render(label, True, (220, 220, 220)), (25, y + 10))
             for i, value in enumerate(genome):
