@@ -496,3 +496,8 @@ class DifferentialTests(unittest.TestCase):
         from numeric.gauss_jordan import gauss_jordan
         x,y,z=list(gauss_jordan())[-1]['result']
         self.assertAlmostEqual(2*x+y-z,8); self.assertAlmostEqual(-3*x-y+2*z,-11); self.assertAlmostEqual(-2*x+y+2*z,-3)
+
+    def test_extended_conjugate_gradient(self):
+        from numeric.conjugate_gradient import conjugate_gradient
+        x,y=list(conjugate_gradient())[-1]['result']
+        self.assertAlmostEqual(4*x+y,1); self.assertAlmostEqual(x+3*y,2)
