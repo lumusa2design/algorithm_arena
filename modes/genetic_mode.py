@@ -14,8 +14,9 @@ from genetic.permutation_genome import permutation_genome
 from genetic.dynamic_mutation import dynamic_mutation
 from genetic.real_valued import real_valued
 from genetic.sudoku_genetic import sudoku_genetic
+from genetic.expression_tree import expression_tree
 
-ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover, 'Seleccion torneo': tournament_selection, 'Seleccion ruleta': roulette_selection, 'Elitismo': elitism, 'Genoma binario': binary_genome, 'Genoma real': real_genome, 'Permutacion': permutation_genome, 'Mutacion dinamica': dynamic_mutation, 'Cruce real': real_valued, 'Sudoku 4x4 genetico': sudoku_genetic}
+ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover, 'Seleccion torneo': tournament_selection, 'Seleccion ruleta': roulette_selection, 'Elitismo': elitism, 'Genoma binario': binary_genome, 'Genoma real': real_genome, 'Permutacion': permutation_genome, 'Mutacion dinamica': dynamic_mutation, 'Cruce real': real_valued, 'Sudoku 4x4 genetico': sudoku_genetic, 'Arbol de expresiones': expression_tree}
 
 
 def run_genetic_mode(screen):
@@ -60,7 +61,7 @@ def run_genetic_mode(screen):
         screen.fill((20, 20, 20))
         screen.blit(font.render('Algoritmos geneticos', True, (255, 255, 255)), (260, 25))
         state = steps[position] if position >= 0 else None
-        rows = [] if names[index] == 'Sudoku 4x4 genetico' else [(0, 'Progenitor A', parents[0]), (1, 'Progenitor B', parents[1]),
+        rows = [] if names[index] in ('Sudoku 4x4 genetico', 'Arbol de expresiones') else [(0, 'Progenitor A', parents[0]), (1, 'Progenitor B', parents[1]),
                                     (2, 'Resultado', state['child'] if state else [])]
         if state and 'board' in state:
             for r in range(4):
@@ -70,6 +71,19 @@ def run_genetic_mode(screen):
                     color = (25, 25, 25) if state['clues'][r][c] else (30, 70, 180)
                     label = font.render(str(state['board'][r][c]), True, color)
                     screen.blit(label, label.get_rect(center=rect.center))
+        if state and 'tree' in state:
+            def draw_tree(tree, x, y, spacing):
+                if isinstance(tree, tuple):
+                    value, left, right = tree
+                    for child, child_x in ((left, x - spacing), (right, x + spacing)):
+                        pygame.draw.line(screen, (150, 150, 150), (x, y), (child_x, y + 75), 2)
+                        draw_tree(child, child_x, y + 75, spacing // 2)
+                else:
+                    value = tree
+                pygame.draw.circle(screen, (80, 135, 165), (x, y), 22)
+                label = font.render(str(value), True, (255, 255, 255))
+                screen.blit(label, label.get_rect(center=(x, y)))
+            draw_tree(state['tree'], 400, 180, 130)
         for row, label, genome in rows:
             y = 175 + row * 75
             screen.blit(small.render(label, True, (220, 220, 220)), (25, y + 10))
