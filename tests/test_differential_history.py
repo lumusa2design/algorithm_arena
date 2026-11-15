@@ -501,3 +501,9 @@ class DifferentialTests(unittest.TestCase):
         from numeric.conjugate_gradient import conjugate_gradient
         x,y=list(conjugate_gradient())[-1]['result']
         self.assertAlmostEqual(4*x+y,1); self.assertAlmostEqual(x+3*y,2)
+
+    def test_extended_kmeans(self):
+        from numeric.kmeans import kmeans
+        for seed in range(8):
+            r=list(kmeans(12,seed,3))[-1]
+            self.assertEqual(len(r['result']),12); self.assertTrue(all(0<=x<3 for x in r['result']))
