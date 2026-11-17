@@ -507,3 +507,9 @@ class DifferentialTests(unittest.TestCase):
         for seed in range(8):
             r=list(kmeans(12,seed,3))[-1]
             self.assertEqual(len(r['result']),12); self.assertTrue(all(0<=x<3 for x in r['result']))
+
+    def test_extended_simulated_annealing(self):
+        from numeric.simulated_annealing import simulated_annealing
+        for seed in range(10):
+            r=list(simulated_annealing(20,seed))[-1]
+            self.assertEqual((r['result']-7)**2,min((x-7)**2 for x in r['values']))
