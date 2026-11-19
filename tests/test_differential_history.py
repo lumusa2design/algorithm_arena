@@ -513,3 +513,9 @@ class DifferentialTests(unittest.TestCase):
         for seed in range(10):
             r=list(simulated_annealing(20,seed))[-1]
             self.assertEqual((r['result']-7)**2,min((x-7)**2 for x in r['values']))
+
+    def test_extended_nsga2_selection(self):
+        from numeric.nsga2_selection import nsga2_selection
+        for seed in range(10):
+            r=list(nsga2_selection(12,seed,5))[-1]
+            self.assertEqual(len(set(r['result'])),5)
