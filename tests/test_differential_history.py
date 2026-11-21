@@ -519,3 +519,9 @@ class DifferentialTests(unittest.TestCase):
         for seed in range(10):
             r=list(nsga2_selection(12,seed,5))[-1]
             self.assertEqual(len(set(r['result'])),5)
+
+    def test_extended_nsga2_evolution(self):
+        from numeric.nsga2_evolution import nsga2_evolution
+        for seed in range(5):
+            r=list(nsga2_evolution(5,seed,8))[-1]
+            self.assertEqual(len(r['result']),8); self.assertTrue(all(0<=x<=1 for x in r['result']))
