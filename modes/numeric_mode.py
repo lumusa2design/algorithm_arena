@@ -29,6 +29,7 @@ from numeric.kalman_velocity import kalman_velocity
 from numeric.linear_svm import linear_svm
 from numeric.nsga2_evolution import nsga2_evolution
 from numeric.limited_change import limited_change
+from numeric.logic_and import logic_and
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -38,7 +39,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Cambio con limites': limited_change, 'NSGA-II evolutivo': nsga2_evolution, 'SVM lineal': linear_svm, 'Kalman velocidad': kalman_velocity, 'Kalman 1D': kalman_1d, 'Equilibrio de Nash': nash, 'Gale-Shapley': gale_shapley, 'Mochila con repeticion': unbounded_knapsack, 'Numero ausente': missing_number, 'NSGA-II seleccion': nsga2_selection, 'DDA': dda, 'Bresenham': bresenham, 'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Puerta AND': logic_and, 'Cambio con limites': limited_change, 'NSGA-II evolutivo': nsga2_evolution, 'SVM lineal': linear_svm, 'Kalman velocidad': kalman_velocity, 'Kalman 1D': kalman_1d, 'Equilibrio de Nash': nash, 'Gale-Shapley': gale_shapley, 'Mochila con repeticion': unbounded_knapsack, 'Numero ausente': missing_number, 'NSGA-II seleccion': nsga2_selection, 'DDA': dda, 'Bresenham': bresenham, 'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
@@ -167,6 +168,8 @@ def run_numeric_mode(screen):
                 screen.blit(small.render('n: medidas | m: semilla | estado real fijo: 10', True, (190, 190, 190)), (35, 220))
             if names[index] == 'Kalman velocidad':
                 screen.blit(small.render('n: medidas | m: semilla | velocidad real: 1', True, (190, 190, 190)), (35, 220))
+            if names[index] in ('Puerta AND', 'Puerta OR', 'Puerta NOT'):
+                screen.blit(small.render('n y m: entradas; 0 es falso, otro valor es verdadero', True, (190, 190, 190)), (35, 220))
             if names[index] == 'SVM lineal':
                 screen.blit(small.render('n: muestras | m: semilla | p: epocas', True, (190, 190, 190)), (35, 220))
             screen.blit(small.render(f'Paso {position + 1} de {len(steps)}', True, (200, 200, 200)), (35, 478))
