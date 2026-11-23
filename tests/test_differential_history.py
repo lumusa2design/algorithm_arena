@@ -525,3 +525,9 @@ class DifferentialTests(unittest.TestCase):
         for seed in range(5):
             r=list(nsga2_evolution(5,seed,8))[-1]
             self.assertEqual(len(r['result']),8); self.assertTrue(all(0<=x<=1 for x in r['result']))
+
+    def test_extended_linear_svm(self):
+        from numeric.linear_svm import linear_svm
+        for seed in range(5):
+            r=list(linear_svm(12,seed,5))[-1]
+            self.assertEqual(len(r['result']),3); self.assertEqual(len(r['samples']),12)
