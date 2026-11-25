@@ -531,3 +531,9 @@ class DifferentialTests(unittest.TestCase):
         for seed in range(5):
             r=list(linear_svm(12,seed,5))[-1]
             self.assertEqual(len(r['result']),3); self.assertEqual(len(r['samples']),12)
+
+    def test_extended_kalman_1d(self):
+        from numeric.kalman_1d import kalman_1d
+        for seed in range(10):
+            r=list(kalman_1d(20,seed))[-1]
+            self.assertGreater(r['variance'],0); self.assertLess(r['variance'],1)
