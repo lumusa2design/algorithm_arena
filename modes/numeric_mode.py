@@ -31,6 +31,7 @@ from numeric.nsga2_evolution import nsga2_evolution
 from numeric.limited_change import limited_change
 from numeric.logic_and import logic_and
 from numeric.logic_or import logic_or
+from numeric.logic_not import logic_not
 from numeric.count_ways import count_ways
 from numeric.power import power
 from numeric.sieve import sieve
@@ -40,7 +41,7 @@ from numeric.factorial import factorial
 from numeric.tribonacci import tribonacci
 from numeric.lucas import lucas
 
-ALGORITHMS = {'Puerta OR': logic_or, 'Puerta AND': logic_and, 'Cambio con limites': limited_change, 'NSGA-II evolutivo': nsga2_evolution, 'SVM lineal': linear_svm, 'Kalman velocidad': kalman_velocity, 'Kalman 1D': kalman_1d, 'Equilibrio de Nash': nash, 'Gale-Shapley': gale_shapley, 'Mochila con repeticion': unbounded_knapsack, 'Numero ausente': missing_number, 'NSGA-II seleccion': nsga2_selection, 'DDA': dda, 'Bresenham': bresenham, 'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
+ALGORITHMS = {'Puerta NOT': logic_not, 'Puerta OR': logic_or, 'Puerta AND': logic_and, 'Cambio con limites': limited_change, 'NSGA-II evolutivo': nsga2_evolution, 'SVM lineal': linear_svm, 'Kalman velocidad': kalman_velocity, 'Kalman 1D': kalman_1d, 'Equilibrio de Nash': nash, 'Gale-Shapley': gale_shapley, 'Mochila con repeticion': unbounded_knapsack, 'Numero ausente': missing_number, 'NSGA-II seleccion': nsga2_selection, 'DDA': dda, 'Bresenham': bresenham, 'K-means': kmeans, 'Serie de Fourier': fourier, 'Taylor (exponencial)': taylor, 'Gradiente conjugado': conjugate_gradient, 'Cholesky': cholesky, 'Gauss-Jordan': gauss_jordan, 'Recocido simulado': simulated_annealing, 'Cambio voraz': greedy_change, 'Exponenciacion modular': modular_exponentiation, 'Mochila fraccionaria': fractional_knapsack, 'Mochila 0/1': knapsack, 'Monte Carlo (pi)': monte_carlo, 'Numeros amigos': friendly_numbers, 'Media de lista': mean, 'Minimo de lista': min_number, 'Maximo de lista': max_number, 'Formas de subir escalones': count_ways, 'Potencia rapida': power, 'Criba de Eratostenes': sieve, 'Conversion binaria': binary_conversion, 'Euclides (MCD)': euclid, 'Factorial': factorial, 'Tribonacci': tribonacci, 'Lucas': lucas, 'Fibonacci': fibonacci}
 
 
 def run_numeric_mode(screen):
