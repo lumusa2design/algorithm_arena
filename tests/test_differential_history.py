@@ -537,3 +537,10 @@ class DifferentialTests(unittest.TestCase):
         for seed in range(10):
             r=list(kalman_1d(20,seed))[-1]
             self.assertGreater(r['variance'],0); self.assertLess(r['variance'],1)
+
+    def test_extended_kalman_velocity(self):
+        import math
+        from numeric.kalman_velocity import kalman_velocity
+        for seed in range(10):
+            r=list(kalman_velocity(20,seed))[-1]
+            self.assertTrue(all(math.isfinite(x) for x in r['result']))
