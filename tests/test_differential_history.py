@@ -544,3 +544,9 @@ class DifferentialTests(unittest.TestCase):
         for seed in range(10):
             r=list(kalman_velocity(20,seed))[-1]
             self.assertTrue(all(math.isfinite(x) for x in r['result']))
+
+    def test_extended_friendly_numbers(self):
+        from numeric.friendly_numbers import friendly_numbers
+        for a,b in ((220,284),(284,220),(10,20),(6,6)):
+            expected=a!=b and sum(d for d in range(1,a) if a%d==0)==b and sum(d for d in range(1,b) if b%d==0)==a
+            self.assertEqual(list(friendly_numbers(a,b))[-1]['result'],expected)
