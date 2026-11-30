@@ -1,8 +1,8 @@
 import pygame
 from ui import Button
-from graphs.maze import generate_maze, maze_bfs
+from graphs.maze import generate_maze, maze_bfs, maze_dfs
 
-ALGORITHMS = {'BFS': maze_bfs}
+ALGORITHMS = {'BFS': maze_bfs, 'DFS': maze_dfs}
 
 
 def run_maze_mode(screen):

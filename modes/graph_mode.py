@@ -8,7 +8,7 @@ def run_graph_mode(screen):
     font = pygame.font.SysFont("consolas", 22)
 
     btn_start = Button((300, 280, 200, 50), "Editor de grafos")
-    btn_maze = Button((300, 350, 200, 50), "Laberinto BFS")
+    btn_maze = Button((300, 350, 200, 50), "Laberinto")
     btn_back = Button((20, 20, 120, 40), "Volver")
 
     running = True

@@ -48,3 +48,28 @@ def maze_bfs(maze):
                 parents[nxt] = node
                 frontier.append(nxt)
     yield {'visited': set(visited), 'current': None, 'path': [], 'done': True, 'message': 'No se encontro camino'}
+
+
+def maze_dfs(maze):
+    size = len(maze)
+    start, target = (1, 1), (size - 2, size - 2)
+    frontier, parents = [start], {start: None}
+    visited = set()
+    while frontier:
+        node = frontier.pop()
+        visited.add(node)
+        yield {'visited': set(visited), 'current': node, 'path': [], 'message': f'Visita {node}'}
+        if node == target:
+            path = []
+            while node is not None:
+                path.append(node)
+                node = parents[node]
+            yield {'visited': set(visited), 'current': target, 'path': path[::-1], 'done': True, 'message': 'Camino encontrado con DFS'}
+            return
+        row, col = node
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nxt = row + dr, col + dc
+            if 0 <= nxt[0] < size and 0 <= nxt[1] < size and not maze[nxt[0]][nxt[1]] and nxt not in parents:
+                parents[nxt] = node
+                frontier.append(nxt)
+    yield {'visited': set(visited), 'current': None, 'path': [], 'done': True, 'message': 'No se encontro camino'}
