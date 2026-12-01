@@ -550,3 +550,8 @@ class DifferentialTests(unittest.TestCase):
         for a,b in ((220,284),(284,220),(10,20),(6,6)):
             expected=a!=b and sum(d for d in range(1,a) if a%d==0)==b and sum(d for d in range(1,b) if b%d==0)==a
             self.assertEqual(list(friendly_numbers(a,b))[-1]['result'],expected)
+
+    def test_extended_n_queens(self):
+        from search.n_queens import n_queens
+        for n,expected in ((1,1),(2,0),(3,0),(4,2),(5,10),(6,4)):
+            self.assertEqual(list(n_queens(n))[-1]['count'],expected)
