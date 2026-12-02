@@ -15,8 +15,9 @@ from genetic.dynamic_mutation import dynamic_mutation
 from genetic.real_valued import real_valued
 from genetic.sudoku_genetic import sudoku_genetic
 from genetic.expression_tree import expression_tree
+from genetic.sudoku_mutation import sudoku_mutation
 
-ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover, 'Seleccion torneo': tournament_selection, 'Seleccion ruleta': roulette_selection, 'Elitismo': elitism, 'Genoma binario': binary_genome, 'Genoma real': real_genome, 'Permutacion': permutation_genome, 'Mutacion dinamica': dynamic_mutation, 'Cruce real': real_valued, 'Sudoku 4x4 genetico': sudoku_genetic, 'Arbol de expresiones': expression_tree}
+ALGORITHMS = {'Mutacion': mutation, 'Cruce de un punto': one_point_crossover, 'Cruce de dos puntos': two_point_crossover, 'Cruce uniforme': uniform_crossover, 'Seleccion torneo': tournament_selection, 'Seleccion ruleta': roulette_selection, 'Elitismo': elitism, 'Genoma binario': binary_genome, 'Genoma real': real_genome, 'Permutacion': permutation_genome, 'Mutacion dinamica': dynamic_mutation, 'Cruce real': real_valued, 'Sudoku 4x4 genetico': sudoku_genetic, 'Mutacion sudoku': sudoku_mutation, 'Arbol de expresiones': expression_tree}
 
 
 def run_genetic_mode(screen):
@@ -61,7 +62,7 @@ def run_genetic_mode(screen):
         screen.fill((20, 20, 20))
         screen.blit(font.render('Algoritmos geneticos', True, (255, 255, 255)), (260, 25))
         state = steps[position] if position >= 0 else None
-        rows = [] if names[index] in ('Sudoku 4x4 genetico', 'Arbol de expresiones') else [(0, 'Progenitor A', parents[0]), (1, 'Progenitor B', parents[1]),
+        rows = [] if names[index] in ('Sudoku 4x4 genetico', 'Mutacion sudoku', 'Arbol de expresiones') else [(0, 'Progenitor A', parents[0]), (1, 'Progenitor B', parents[1]),
                                     (2, 'Resultado', state['child'] if state else [])]
         if state and 'board' in state:
             for r in range(4):
