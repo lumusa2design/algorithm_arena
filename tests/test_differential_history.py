@@ -555,3 +555,9 @@ class DifferentialTests(unittest.TestCase):
         from search.n_queens import n_queens
         for n,expected in ((1,1),(2,0),(3,0),(4,2),(5,10),(6,4)):
             self.assertEqual(list(n_queens(n))[-1]['count'],expected)
+
+    def test_extended_kmp(self):
+        from text_algorithms.kmp import kmp
+        for text in ('aaaaa','abababa','banana',''):
+            for pattern in ('a','aa','aba','na','z'):
+                self.assertEqual(list(kmp(text,pattern))[-1]['matches'],[i for i in range(len(text)-len(pattern)+1) if text[i:i+len(pattern)]==pattern])
