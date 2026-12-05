@@ -561,3 +561,9 @@ class DifferentialTests(unittest.TestCase):
         for text in ('aaaaa','abababa','banana',''):
             for pattern in ('a','aa','aba','na','z'):
                 self.assertEqual(list(kmp(text,pattern))[-1]['matches'],[i for i in range(len(text)-len(pattern)+1) if text[i:i+len(pattern)]==pattern])
+
+    def test_extended_rabin_karp(self):
+        from text_algorithms.rabin_karp import rabin_karp
+        for text in ('aaaaa','abababa','banana',''):
+            for pattern in ('a','aa','aba','na','z'):
+                self.assertEqual(list(rabin_karp(text,pattern))[-1]['matches'],[i for i in range(len(text)-len(pattern)+1) if text[i:i+len(pattern)]==pattern])
