@@ -42,6 +42,13 @@ def run_structure_mode(screen):
             if event.type == pygame.QUIT:
                 pygame.quit()
                 raise SystemExit
+            if event.type == pygame.KEYDOWN and event.key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN):
+                index = (index + (-1 if event.key == pygame.K_PAGEUP else 1)) % len(names)
+                structure = STRUCTURES[names[index]]()
+                buttons['kind'].text = names[index]
+                buttons['pop'].text = 'Unir conjuntos' if isinstance(structure, DisjointSet) else 'Extraer'
+                message = 'Estructura reiniciada'
+                continue
             if event.type != pygame.MOUSEBUTTONDOWN:
                 continue
             if buttons['back'].clicked(event.pos):
@@ -70,6 +77,7 @@ def run_structure_mode(screen):
                 message = 'Estructura reiniciada'
         screen.fill((20, 20, 20))
         screen.blit(font.render('Estructuras de datos', True, (255, 255, 255)), (260, 25))
+        screen.blit(small.render('Re Pag / Av Pag: cambiar estructura', True, (180, 180, 180)), (450, 140))
         screen.blit(small.render(message, True, (220, 220, 220)), (120, 430))
         values = structure.snapshot()
         if isinstance(structure, HashTable):

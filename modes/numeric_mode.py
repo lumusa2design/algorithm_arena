@@ -65,6 +65,11 @@ def run_numeric_mode(screen):
                 pygame.quit()
                 raise SystemExit
             if event.type == pygame.KEYDOWN:
+                if event.key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN):
+                    index = (index + (-1 if event.key == pygame.K_PAGEUP else 1)) % len(names)
+                    buttons['kind'].text = names[index]
+                    steps, position = [], -1
+                    continue
                 if event.key == pygame.K_BACKSPACE:
                     numbers[active] = numbers[active][:-1]
                 elif event.unicode.isdigit() and len(numbers[active]) < 3:
@@ -93,6 +98,7 @@ def run_numeric_mode(screen):
                     position += 1
         screen.fill((20, 20, 20))
         screen.blit(font.render('Algoritmos numericos', True, (255, 255, 255)), (260, 25))
+        screen.blit(small.render('Re Pag / Av Pag: cambiar algoritmo', True, (180, 180, 180)), (470, 135))
         for i, rect in enumerate(fields):
             pygame.draw.rect(screen, (90, 150, 200) if active == i else (80, 80, 80), rect, 2)
             screen.blit(font.render(('n = ', 'm = ', 'p = ')[i] + numbers[i], True, (255, 255, 255)), (rect.x + 6, rect.y + 8))

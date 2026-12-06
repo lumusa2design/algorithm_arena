@@ -34,6 +34,11 @@ def run_text_mode(screen):
                 pygame.quit()
                 raise SystemExit
             if event.type == pygame.KEYDOWN:
+                if event.key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN):
+                    selected = (selected + (-1 if event.key == pygame.K_PAGEUP else 1)) % len(names)
+                    buttons['algorithm'].text = names[selected]
+                    steps, current = [], -1
+                    continue
                 if event.key == pygame.K_BACKSPACE:
                     fields[active] = fields[active][:-1]
                 elif event.unicode.isprintable() and len(fields[active]) < (32 if active == 'text' else 16):
@@ -59,6 +64,7 @@ def run_text_mode(screen):
                     current += 1
         screen.fill((20, 20, 20))
         screen.blit(font.render('Busqueda de patrones', True, (255, 255, 255)), (275, 25))
+        screen.blit(small.render('Re Pag / Av Pag: cambiar algoritmo', True, (180, 180, 180)), (420, 130))
         key_label = 'Clave' if names[selected] in ('Cesar', 'Vigenere') else 'Texto 2' if names[selected] in ('Levenshtein', 'Anagramas') else 'Patron'
         for name, rect, label in [('text', text_rect, 'Texto'), ('pattern', pattern_rect, key_label)]:
             pygame.draw.rect(screen, (80, 120, 160) if active == name else (65, 65, 65), rect, 2)

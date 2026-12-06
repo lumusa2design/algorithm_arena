@@ -49,6 +49,11 @@ def run_search_mode(screen):
                 pygame.quit()
                 raise SystemExit
             if event.type == pygame.KEYDOWN:
+                if event.key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN):
+                    selected = (selected + (-1 if event.key == pygame.K_PAGEUP else 1)) % len(names)
+                    buttons['algorithm'].text = names[selected]
+                    steps, position = [], -1
+                    continue
                 if event.key == pygame.K_BACKSPACE:
                     target_text = target_text[:-1]
                     steps, position = [], -1
@@ -75,6 +80,7 @@ def run_search_mode(screen):
 
         screen.fill((20, 20, 20))
         screen.blit(font.render('Busqueda en listas', True, (255, 255, 255)), (280, 35))
+        screen.blit(small.render('Re Pag / Av Pag: cambiar algoritmo', True, (180, 180, 180)), (410, 135))
         screen.blit(small.render('Escribe un numero y pulsa Buscar: ' + (target_text or '_'), True, (230, 230, 230)), (180, 155))
         current = steps[position] if position >= 0 else None
         for i, value in enumerate(values):

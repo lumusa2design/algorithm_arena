@@ -40,6 +40,11 @@ def run_genetic_mode(screen):
             if event.type == pygame.QUIT:
                 pygame.quit()
                 raise SystemExit
+            if event.type == pygame.KEYDOWN and event.key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN):
+                index = (index + (-1 if event.key == pygame.K_PAGEUP else 1)) % len(names)
+                buttons['kind'].text = names[index]
+                steps, position = [], -1
+                continue
             if event.type != pygame.MOUSEBUTTONDOWN:
                 continue
             if buttons['back'].clicked(event.pos):
@@ -61,6 +66,7 @@ def run_genetic_mode(screen):
                 position += 1
         screen.fill((20, 20, 20))
         screen.blit(font.render('Algoritmos geneticos', True, (255, 255, 255)), (260, 25))
+        screen.blit(small.render('Re Pag / Av Pag: cambiar algoritmo', True, (180, 180, 180)), (440, 140))
         state = steps[position] if position >= 0 else None
         rows = [] if names[index] in ('Sudoku 4x4 genetico', 'Mutacion sudoku', 'Arbol de expresiones') else [(0, 'Progenitor A', parents[0]), (1, 'Progenitor B', parents[1]),
                                     (2, 'Resultado', state['child'] if state else [])]

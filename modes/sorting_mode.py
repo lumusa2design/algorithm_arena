@@ -33,6 +33,10 @@ def run_sorting_mode(screen):
                 pygame.quit()
                 exit()
 
+            if event.type == pygame.KEYDOWN and event.key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN):
+                selected_left = (selected_left + (-1 if event.key == pygame.K_PAGEUP else 1)) % len(ALGORITHMS)
+                btn_left.text = ALGORITHMS[selected_left]
+
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if btn_single.clicked(event.pos):
                     mode = "SINGLE"
@@ -67,6 +71,7 @@ def run_sorting_mode(screen):
 
 
         screen.blit(font.render("Modo de ordenación", True, (255,255,255)), (280, 120))
+        screen.blit(font.render('Re Pag / Av Pag: cambiar seleccion izquierda', True, (180,180,180)), (150, 440))
 
         btn_single.draw(screen, font, mouse)
         btn_compare.draw(screen, font, mouse)
