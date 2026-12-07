@@ -567,3 +567,9 @@ class DifferentialTests(unittest.TestCase):
         for text in ('aaaaa','abababa','banana',''):
             for pattern in ('a','aa','aba','na','z'):
                 self.assertEqual(list(rabin_karp(text,pattern))[-1]['matches'],[i for i in range(len(text)-len(pattern)+1) if text[i:i+len(pattern)]==pattern])
+
+    def test_extended_boyer_moore(self):
+        from text_algorithms.boyer_moore import boyer_moore
+        for text in ('aaaaa','abababa','banana',''):
+            for pattern in ('a','aa','aba','na','z'):
+                self.assertEqual(list(boyer_moore(text,pattern))[-1]['matches'],[i for i in range(len(text)-len(pattern)+1) if text[i:i+len(pattern)]==pattern])
