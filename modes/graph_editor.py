@@ -39,6 +39,7 @@ def run_graph_editor(screen):
     selected = None
     start_node = None
     target_node = None
+    directed = False
 
     dragging_node = False
     drag_offset = (0.0, 0.0)
@@ -70,14 +71,9 @@ def run_graph_editor(screen):
     btn_save = Button((620, 120, 160, 40), "Guardar como")
     btn_load = Button((620, 170, 160, 40), "Cargar")
     btn_back = Button((620, 220, 160, 40), "Volver")
+    btn_direction = Button((620, 270, 160, 40), "No dirigido")
 
-    explanation = (
-        "Click izq: crear/seleccionar\n"
-        "Arrastrar: mover nodo\n"
-        "Click der: conectar\n"
-        "Rueda: zoom | Botón medio: mover vista\n"
-        "S: inicio | D: destino | Supr: borrar"
-    )
+    explanation = ("Izq: nodo / mover\nDer: conectar\nRueda: zoom\nMedio: mover vista\nS: inicio | D: destino\nSupr: borrar nodo")
 
     def node_screen_radius():
         return max(6, int(NODE_RADIUS * zoom))
@@ -123,6 +119,7 @@ def run_graph_editor(screen):
             "positions": {str(k): [float(p[0]), float(p[1])] for k, p in positions.items()},
             "start": start_node,
             "target": target_node,
+            "directed": directed,
             "next_id": next_id
         }
 
@@ -132,7 +129,7 @@ def run_graph_editor(screen):
         pygame.event.clear()
 
     def load_graph_from():
-        nonlocal graph, positions, start_node, target_node, next_id, selected
+        nonlocal graph, positions, start_node, target_node, next_id, selected, directed
 
         path = filedialog.askopenfilename(
             title="Cargar grafo",
@@ -148,6 +145,8 @@ def run_graph_editor(screen):
         positions = {int(k): (float(v[0]), float(v[1])) for k, v in data.get("positions", {}).items()}
         start_node = data.get("start")
         target_node = data.get("target")
+        directed = bool(data.get("directed", False))
+        btn_direction.text = "Dirigido" if directed else "No dirigido"
         next_id = int(data.get("next_id", 0))
         selected = None
 
@@ -179,9 +178,23 @@ def run_graph_editor(screen):
                     algo_index = (algo_index + 1) % len(algorithms)
                     btn_algo.text = algorithms[algo_index][0]
 
+                if btn_direction.clicked(event.pos):
+                    directed = not directed
+                    if not directed:
+                        for u, edges in list(graph.items()):
+                            for v, weight in list(edges):
+                                graph.setdefault(v, [])
+                                if not any(other == u and w == weight for other, w in graph[v]):
+                                    graph[v].append((u, weight))
+                    btn_direction.text = "Dirigido" if directed else "No dirigido"
+
                 if btn_run.clicked(event.pos) and start_node is not None:
                     selected_algorithm = algorithms[algo_index][1]
-                    if selected_algorithm in (bidirectional_search, a_star, beam_search) and target_node is None:
+                    if selected_algorithm in (dijkstra, a_star) and any(w < 0 for edges in graph.values() for _, w in edges):
+                        explanation = "Este metodo necesita\npesos no negativos"
+                    elif selected_algorithm is bidirectional_search and directed:
+                        explanation = "Busqueda bidireccional:\nusa grafo no dirigido"
+                    elif selected_algorithm in (bidirectional_search, a_star, beam_search) and target_node is None:
                         explanation = "Selecciona destino con D"
                     else:
                         if selected_algorithm is bidirectional_search:
@@ -244,10 +257,11 @@ def run_graph_editor(screen):
             if event.type == pygame.KEYDOWN:
                 if input_weight:
                     if event.key == pygame.K_RETURN:
-                        w = int(weight_buffer) if weight_buffer.isdigit() else 1
+                        w = int(weight_buffer) if weight_buffer.lstrip('-').isdigit() else 1
                         u, v = pending_edge
                         graph.setdefault(u, []).append((v, w))
-                        graph.setdefault(v, []).append((u, w))
+                        if not directed:
+                            graph.setdefault(v, []).append((u, w))
                         input_weight = False
                         pending_edge = None
                         weight_buffer = ""
@@ -255,6 +269,8 @@ def run_graph_editor(screen):
                         weight_buffer = weight_buffer[:-1]
                     elif event.unicode.isdigit():
                         weight_buffer += event.unicode
+                    elif event.unicode == '-' and not weight_buffer:
+                        weight_buffer = '-'
                 else:
                     if event.key == pygame.K_s and selected is not None:
                         start_node = selected
@@ -272,6 +288,16 @@ def run_graph_editor(screen):
                     screen_from_world(positions[v]),
                     2
                 )
+                if directed:
+                    ax, ay = screen_from_world(positions[u])
+                    bx, by = screen_from_world(positions[v])
+                    angle = math.atan2(by - ay, bx - ax)
+                    tip_x = bx - node_screen_radius() * math.cos(angle)
+                    tip_y = by - node_screen_radius() * math.sin(angle)
+                    arrow = [(tip_x, tip_y),
+                             (tip_x - 12 * math.cos(angle - 0.45), tip_y - 12 * math.sin(angle - 0.45)),
+                             (tip_x - 12 * math.cos(angle + 0.45), tip_y - 12 * math.sin(angle + 0.45))]
+                    pygame.draw.polygon(screen, (150, 150, 150), arrow)
                 mx = (positions[u][0] + positions[v][0]) / 2
                 my = (positions[u][1] + positions[v][1]) / 2
                 screen.blit(
@@ -299,9 +325,9 @@ def run_graph_editor(screen):
         pygame.draw.rect(screen, (25, 25, 25), (UI_X, 0, 200, 600))
         pygame.draw.line(screen, (80, 80, 80), (UI_X, 0), (UI_X, 600), 2)
 
-        y = 260
+        y = 330
         for line in explanation.split("\n"):
-            screen.blit(font.render(line, True, (220, 220, 220)), (620, y))
+            screen.blit(small.render(line, True, (220, 220, 220)), (620, y))
             y += 22
 
         if input_weight:
@@ -317,5 +343,6 @@ def run_graph_editor(screen):
         btn_save.draw(screen, font, mouse)
         btn_load.draw(screen, font, mouse)
         btn_back.draw(screen, font, mouse)
+        btn_direction.draw(screen, small, mouse)
 
         pygame.display.flip()
