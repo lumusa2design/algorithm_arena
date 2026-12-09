@@ -573,3 +573,9 @@ class DifferentialTests(unittest.TestCase):
         for text in ('aaaaa','abababa','banana',''):
             for pattern in ('a','aa','aba','na','z'):
                 self.assertEqual(list(boyer_moore(text,pattern))[-1]['matches'],[i for i in range(len(text)-len(pattern)+1) if text[i:i+len(pattern)]==pattern])
+
+    def test_extended_rot13(self):
+        from text_algorithms.rot13 import rot13
+        for text in ('Hello, World!','abc XYZ 123',''):
+            encoded=list(rot13(text))[-1]['output']
+            self.assertEqual(list(rot13(encoded))[-1]['output'],text)
