@@ -1,4 +1,5 @@
 import pygame
+import math
 from ui import Button
 
 GRAY = (180, 180, 180)
@@ -7,7 +8,7 @@ GREEN = (90, 255, 140)
 BLUE = (120, 160, 255)
 RED = (255, 80, 80)
 
-def run_graph_visualization(screen, algorithm, graph, positions, start, target):
+def run_graph_visualization(screen, algorithm, graph, positions, start, target, directed=False):
     clock = pygame.time.Clock()
     font = pygame.font.SysFont("consolas", 18)
     small = pygame.font.SysFont("consolas", 14)
@@ -164,6 +165,14 @@ def run_graph_visualization(screen, algorithm, graph, positions, start, target):
                     transform(positions[v]),
                     2
                 )
+                if directed:
+                    ax, ay = transform(positions[u])
+                    bx, by = transform(positions[v])
+                    angle = math.atan2(by - ay, bx - ax)
+                    tx, ty = bx - 22 * zoom * math.cos(angle), by - 22 * zoom * math.sin(angle)
+                    pygame.draw.polygon(screen, (150, 150, 150), [(tx, ty),
+                        (tx - 12 * math.cos(angle - 0.45), ty - 12 * math.sin(angle - 0.45)),
+                        (tx - 12 * math.cos(angle + 0.45), ty - 12 * math.sin(angle + 0.45))])
                 mx = (positions[u][0] + positions[v][0]) // 2
                 my = (positions[u][1] + positions[v][1]) // 2
                 screen.blit(

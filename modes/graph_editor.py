@@ -203,7 +203,7 @@ def run_graph_editor(screen):
                             selected_algorithm = lambda g, s: a_star(g, s, target_node, positions)
                         elif selected_algorithm is beam_search:
                             selected_algorithm = lambda g, s: beam_search(g, s, target_node, positions, width=2)
-                        run_graph_visualization(screen, selected_algorithm, graph, positions, start_node, target_node)
+                        run_graph_visualization(screen, selected_algorithm, graph, positions, start_node, target_node, directed)
 
                 if btn_save.clicked(event.pos):
                     save_graph_as()
