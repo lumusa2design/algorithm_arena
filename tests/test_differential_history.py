@@ -579,3 +579,10 @@ class DifferentialTests(unittest.TestCase):
         for text in ('Hello, World!','abc XYZ 123',''):
             encoded=list(rot13(text))[-1]['output']
             self.assertEqual(list(rot13(encoded))[-1]['output'],text)
+
+    def test_extended_caesar(self):
+        from text_algorithms.caesar import caesar
+        for shift in range(-26,27):
+            text='Hello, World! 123'
+            encoded=list(caesar(text,str(shift)))[-1]['output']
+            self.assertEqual(list(caesar(encoded,str(-shift)))[-1]['output'],text)
