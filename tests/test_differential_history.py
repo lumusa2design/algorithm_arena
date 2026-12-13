@@ -586,3 +586,10 @@ class DifferentialTests(unittest.TestCase):
             text='Hello, World! 123'
             encoded=list(caesar(text,str(shift)))[-1]['output']
             self.assertEqual(list(caesar(encoded,str(-shift)))[-1]['output'],text)
+
+    def test_extended_huffman(self):
+        from text_algorithms.huffman import huffman
+        for text in ('banana','aaaa','abcdef',''):
+            result=list(huffman(text))[-1]; codes=result['codes']
+            self.assertEqual(result['output'],''.join(codes[c] for c in text))
+            self.assertTrue(all(not codes[a].startswith(codes[b]) for a in codes for b in codes if a!=b))
