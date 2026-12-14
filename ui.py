@@ -16,6 +16,10 @@ class Button:
         pygame.draw.rect(screen, color, self.rect, border_radius=8)
         pygame.draw.rect(screen, BORDER, self.rect, 2, border_radius=8)
         label = font.render(self.text, True, (255, 255, 255))
+        available = max(1, self.rect.width - 12)
+        if label.get_width() > available:
+            height = max(1, round(label.get_height() * available / label.get_width()))
+            label = pygame.transform.smoothscale(label, (available, height))
         screen.blit(label, label.get_rect(center=self.rect.center))
 
     def clicked(self, pos):
