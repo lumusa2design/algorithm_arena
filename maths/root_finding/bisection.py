@@ -9,6 +9,8 @@ class Bisection:
         self.max_iter = max_iter
 
     def run(self):
+        if self.max_iter < 1:
+            raise ValueError("max_iter debe ser positivo")
         a, b = self.a, self.b
         fa, fb = self.f(a), self.f(b)
 
@@ -36,3 +38,5 @@ class Bisection:
                 b, fb = m, fm
             else:
                 a, fa = m, fm
+
+        yield {"done": True, "root": m, "converged": False}
