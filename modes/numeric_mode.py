@@ -1,5 +1,5 @@
 import pygame
-from ui import Button
+from ui import Button, choose_from_list
 from numeric.fibonacci import fibonacci
 from numeric.max_number import max_number
 from numeric.min_number import min_number
@@ -82,7 +82,7 @@ def run_numeric_mode(screen):
                 if buttons['back'].clicked(event.pos):
                     return
                 if buttons['kind'].clicked(event.pos):
-                    index = (index + 1) % len(names)
+                    index = choose_from_list(screen, names, index)
                     buttons['kind'].text = names[index]
                     steps, position = [], -1
                 if buttons['run'].clicked(event.pos) and all(numbers):
