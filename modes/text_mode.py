@@ -1,5 +1,5 @@
 import pygame
-from ui import Button
+from ui import Button, choose_from_list
 from text_algorithms.kmp import kmp
 from text_algorithms.rabin_karp import rabin_karp
 from text_algorithms.boyer_moore import boyer_moore
@@ -52,7 +52,7 @@ def run_text_mode(screen):
                 if buttons['back'].clicked(event.pos):
                     return
                 if buttons['algorithm'].clicked(event.pos):
-                    selected = (selected + 1) % len(names)
+                selected = choose_from_list(screen, names, selected)
                     buttons['algorithm'].text = names[selected]
                     steps, current = [], -1
                 if buttons['start'].clicked(event.pos):
