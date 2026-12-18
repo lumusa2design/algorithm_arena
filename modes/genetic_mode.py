@@ -1,6 +1,6 @@
 import random
 import pygame
-from ui import Button
+from ui import Button, choose_from_list
 from genetic.mutation import mutation
 from genetic.one_point_crossover import one_point_crossover
 from genetic.two_point_crossover import two_point_crossover
@@ -50,7 +50,7 @@ def run_genetic_mode(screen):
             if buttons['back'].clicked(event.pos):
                 return
             if buttons['kind'].clicked(event.pos):
-                index = (index + 1) % len(names)
+                index = choose_from_list(screen, names, index)
                 buttons['kind'].text = names[index]
                 steps, position = [], -1
             if buttons['new'].clicked(event.pos):
