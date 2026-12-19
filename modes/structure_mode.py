@@ -1,7 +1,7 @@
 import random
 import math
 import pygame
-from ui import Button
+from ui import Button, choose_from_list
 from structures.stack import Stack
 from structures.queue import Queue
 from structures.linked_list import LinkedList
@@ -54,7 +54,7 @@ def run_structure_mode(screen):
             if buttons['back'].clicked(event.pos):
                 return
             if buttons['kind'].clicked(event.pos):
-                index = (index + 1) % len(names)
+                index = choose_from_list(screen, names, index)
                 structure = STRUCTURES[names[index]]()
                 buttons['kind'].text = names[index]
                 buttons['pop'].text = 'Unir conjuntos' if isinstance(structure, DisjointSet) else 'Extraer'
