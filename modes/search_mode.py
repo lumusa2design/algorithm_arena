@@ -9,7 +9,7 @@ from search.interpolation_search import interpolation_search
 from search.exponential_search import exponential_search
 from search.jump_search import jump_search
 from search.binary_search import binary_search
-from ui import Button
+from ui import Button, choose_from_list
 
 ALGORITHMS = {
     'Busqueda lineal': linear_search,
@@ -64,7 +64,7 @@ def run_search_mode(screen):
                 if buttons['back'].clicked(event.pos):
                     return
                 if buttons['algorithm'].clicked(event.pos):
-                    selected = (selected + 1) % len(names)
+                selected = choose_from_list(screen, names, selected)
                     buttons['algorithm'].text = names[selected]
                     steps, position = [], -1
                 if buttons['new'].clicked(event.pos):
