@@ -64,7 +64,7 @@ def run_search_mode(screen):
                 if buttons['back'].clicked(event.pos):
                     return
                 if buttons['algorithm'].clicked(event.pos):
-                selected = choose_from_list(screen, names, selected)
+                    selected = choose_from_list(screen, names, selected)
                     buttons['algorithm'].text = names[selected]
                     steps, position = [], -1
                 if buttons['new'].clicked(event.pos):

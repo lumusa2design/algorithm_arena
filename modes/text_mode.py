@@ -52,7 +52,7 @@ def run_text_mode(screen):
                 if buttons['back'].clicked(event.pos):
                     return
                 if buttons['algorithm'].clicked(event.pos):
-                selected = choose_from_list(screen, names, selected)
+                    selected = choose_from_list(screen, names, selected)
                     buttons['algorithm'].text = names[selected]
                     steps, current = [], -1
                 if buttons['start'].clicked(event.pos):

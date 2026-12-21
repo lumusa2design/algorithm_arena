@@ -1,5 +1,5 @@
 import pygame
-from ui import Button
+from ui import Button, choose_from_list
 from sorting.bubble_sort import bubble_sort
 from sorting.comb_sort import comb_sort
 from modes.sorting_visualizer import run_sorting_visualization, ALGO_MAP
@@ -44,11 +44,11 @@ def run_sorting_mode(screen):
                     mode = "COMPARE"
 
                 if btn_left.clicked(event.pos):
-                    selected_left = (selected_left + 1) % len(ALGORITHMS)
+                    selected_left = choose_from_list(screen, ALGORITHMS, selected_left)
                     btn_left.text = ALGORITHMS[selected_left]
 
                 if btn_right.clicked(event.pos):
-                    selected_right = (selected_right + 1) % len(ALGORITHMS)
+                    selected_right = choose_from_list(screen, ALGORITHMS, selected_right)
                     btn_right.text = ALGORITHMS[selected_right]
 
                 if btn_back.clicked(event.pos):
