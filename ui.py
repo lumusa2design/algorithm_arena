@@ -45,8 +45,13 @@ def choose_from_list(screen, names, selected):
             if event.type == pygame.QUIT:
                 pygame.quit()
                 raise SystemExit
-            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-                return selected
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    return selected
+                if event.key in (pygame.K_LEFT, pygame.K_PAGEUP):
+                    page = (page - 1) % pages
+                if event.key in (pygame.K_RIGHT, pygame.K_PAGEDOWN):
+                    page = (page + 1) % pages
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if cancel.clicked(event.pos):
                     return selected
