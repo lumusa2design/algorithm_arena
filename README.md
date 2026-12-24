@@ -31,7 +31,7 @@ Las pruebas comprueban resultados y estados de los algoritmos; la interfaz grafi
 - **Geneticos:** mutacion, seleccion, cruces, representaciones de genomas, arboles de expresiones y una demostracion de Sudoku 4x4.
 - **N reinas:** backtracking sobre tableros de 4 a 8 casillas por lado.
 
-En los selectores puedes pulsar el boton del algoritmo o usar **Re Pag / Av Pag**. Los botones de paso permiten recorrer los estados calculados; cuando esta disponible, la reproduccion automatica los avanza por ti.
+Pulsa el boton del algoritmo para abrir el selector por paginas. En el selector puedes cambiar de pagina con las flechas, Re Pag / Av Pag o los botones; Escape cancela. Los botones de paso permiten recorrer los estados calculados; cuando esta disponible, la reproduccion automatica los avanza por ti.
 
 ## Detalles de las demostraciones
 
